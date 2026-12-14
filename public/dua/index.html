@@ -1,0 +1,1024 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>You're Invited</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Great+Vibes&family=Outfit:wght@200;300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:#fbf7f1; --cream2:#f2eee2;
+    --blush:#e3c4c0; --blush-l:#f0dcd8;
+    --sage:#c2cdac; --sage-d:#7f8d63;
+    --gold:#c0934e; --gold-l:#d9b87a; --gold-d:#9c763b;
+    --ink:#33312b; --soft:#6f6a5f; --line:rgba(120,108,84,.2);
+    --script:'Great Vibes',cursive; --disp:'Cormorant Garamond',serif; --sans:'Outfit',sans-serif;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  [hidden]{display:none !important}
+  html{height:100%}
+  body{
+    font-family:var(--sans); color:var(--ink); min-height:100%; overflow:hidden;
+    -webkit-tap-highlight-color:transparent; user-select:none; -webkit-user-select:none;
+    background:
+      radial-gradient(900px 520px at 50% -8%, #fffdf9, rgba(255,255,255,0) 60%),
+      linear-gradient(170deg,#eef0e6,#f3efe6 58%,#efe7da);
+  }
+  body.opened{overflow-x:hidden; overflow-y:auto}
+
+  .seal{object-fit:contain}
+  video.seal{ /* melt the video's white background into the cream scene */
+    mix-blend-mode:multiply;
+    -webkit-mask-image:radial-gradient(circle closest-side at 50% 50%, #000 84%, transparent 100%);
+    mask-image:radial-gradient(circle closest-side at 50% 50%, #000 84%, transparent 100%);
+  }
+
+  /* ===== 01 · OPENING (envelope video intro) =====
+     Idle state IS the video's first frame (poster = same frame as backstop);
+     tap plays the 5s open animation, which ends on pure white — #whiteOut
+     covers the stop, the invite reveals beneath it, then the white fades out. */
+  #openScreen{
+    position:fixed; inset:0; z-index:200; overflow:hidden; cursor:pointer;
+    background:#f2ebdb url('/dua/assets/envelope-open-poster.jpg') 50% 50% / cover no-repeat;
+    transition:opacity .5s ease;
+  }
+  body.opened #openScreen{opacity:0; pointer-events:none}
+  #openVideo{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:center}
+  #openScreen.novideo #openVideo{display:none} /* video error → poster fallback */
+  .tapOpen{
+    position:absolute; left:0; right:0; margin:auto; width:max-content;
+    bottom:calc(13% + env(safe-area-inset-bottom, 0px)); z-index:2;
+    font-family:var(--disp); font-style:italic; font-weight:500; font-variant:small-caps;
+    font-size:clamp(18px,5vw,22px); letter-spacing:.12em; color:#7A2E2E; white-space:nowrap;
+    background:rgba(251,247,239,.85); border:1px solid #B8923E; border-radius:999px;
+    padding:10px 22px;
+    animation:tapPulse 2.5s ease-in-out infinite; /* killed by the reduced-motion block */
+    transition:opacity .4s ease;
+  }
+  @keyframes tapPulse{0%,100%{transform:scale(1)} 50%{transform:scale(1.05)}}
+  body.playing .tapOpen, body.opened .tapOpen{opacity:0}
+  /* ===== ambient sound toggle (appears once the ambience starts) ===== */
+  #soundToggle{
+    position:fixed; top:calc(env(safe-area-inset-top, 0px) + 14px); right:14px; z-index:260;
+    width:40px; height:40px; display:flex; align-items:center; justify-content:center; padding:0;
+    background:rgba(251,247,239,.85); border:1px solid #B8923E; border-radius:999px; cursor:pointer;
+  }
+  #soundToggle svg{display:block}
+
+  #whiteOut{position:fixed; inset:0; z-index:300; background:#fff; opacity:0; pointer-events:none}
+  #whiteOut.wo-in{opacity:1; transition:opacity .25s ease}
+  #whiteOut.wo-out{opacity:0; transition:opacity .95s ease}
+
+  /* ===== gold butterflies: hero settles over Scene 1, 3 minis scatter down the margins ===== */
+  .gbfly{position:absolute; z-index:6; pointer-events:none; will-change:transform; opacity:0}
+  .gbfly svg{display:block; width:100%; height:auto; overflow:visible}
+  .gbfly.on{opacity:1}
+  #bflyHero{left:50%; top:1.5dvh; width:min(30vw,140px); margin-left:calc(min(30vw,140px)/-2)}
+  #invite .scene > .gbfly{transition:none !important}
+  .gbfly path{stroke:#B8923E; fill:none; stroke-linecap:round; stroke-linejoin:round;
+    stroke-dasharray:1; stroke-dashoffset:1}
+  .gbfly .w14{stroke-width:1.4}
+  .gbfly .w9{stroke-width:.9}
+  .gbfly.play path{animation:gdraw .9s cubic-bezier(.33,1,.68,1) forwards;
+    animation-delay:calc(var(--o,0) * .22s)}
+  @keyframes gdraw{to{stroke-dashoffset:0}}
+  .gbfly .wash path{stroke:none; stroke-dasharray:none; stroke-dashoffset:0; fill:#B9A3E0; opacity:0}
+  .gbfly.play .wash path{animation:gwashIn .6s ease forwards; animation-delay:2.1s}
+  @keyframes gwashIn{to{opacity:var(--op,.15)}}
+  .gbfly.drawn path{stroke-dashoffset:0; animation:none}
+  .gbfly.drawn .wash path{opacity:var(--op,.15); animation:none}
+  .gbfly .flapper{transform-box:view-box; transform-origin:50% 50%}
+  .gbfly.flying .flapper{animation:gflap var(--fl,.5s) ease-in-out infinite}
+  /* wings damp to a stop over the same ~1s the flight decelerates into the landing */
+  .gbfly.settling .flapper{animation:gflapDamp 1s ease-out forwards}
+  .gbfly.resting .flapper{animation:none; transition:transform .8s ease-out; transform:scaleX(1)}
+  @keyframes gflap{0%,100%{transform:scaleX(1)} 50%{transform:scaleX(.55)}}
+  @keyframes gflapDamp{
+    0%{transform:scaleX(1)} 12%{transform:scaleX(.62)} 25%{transform:scaleX(1)}
+    40%{transform:scaleX(.76)} 55%{transform:scaleX(1)} 70%{transform:scaleX(.89)}
+    85%{transform:scaleX(1)} 100%{transform:scaleX(1)}}
+  /* buoyancy: a slow bob on the SVG child, independent of the path on the parent and
+     the flap on the grandchild, so the three animations never fight each other */
+  .gbfly.mini.flying > svg{animation:gbob var(--bob,2.2s) ease-in-out infinite alternate}
+  .gbfly.mini.settling > svg{animation:gbobRest .9s ease-out forwards}
+  @keyframes gbob{from{transform:translateY(-2.5px)} to{transform:translateY(2.5px)}}
+  @keyframes gbobRest{to{transform:translateY(0)}}
+
+  /* ===== scroll story ===== */
+  #invite{opacity:0; transition:opacity 1.1s ease .35s}
+  body.opened #invite{opacity:1}
+  .scene{
+    position:relative; min-height:100vh; min-height:100dvh; display:flex; flex-direction:column;
+    align-items:center; justify-content:center; text-align:center; padding:66px 30px; overflow:hidden;
+  }
+  .scene>*{opacity:0; transform:translateY(14px);
+    transition:opacity .9s ease, transform .9s cubic-bezier(.2,.7,.2,1)}
+  .scene.in>*{opacity:1; transform:none}
+  .scene.in>*:nth-child(2){transition-delay:.08s}
+  .scene.in>*:nth-child(3){transition-delay:.16s}
+  .scene.in>*:nth-child(4){transition-delay:.24s}
+  .scene.in>*:nth-child(5){transition-delay:.32s}
+
+  /* shared bits */
+  .orn{display:flex; align-items:center; justify-content:center; gap:11px; width:150px; margin:26px auto 0}
+  .orn span{height:1px; flex:1; background:linear-gradient(90deg,transparent,var(--gold-l))}
+  .orn span:last-child{background:linear-gradient(270deg,transparent,var(--gold-l))}
+  .orn i{width:7px; height:7px; background:var(--gold); transform:rotate(45deg)}
+  .lbl{font-size:10.5px; letter-spacing:.34em; text-transform:uppercase; color:var(--gold); font-weight:500}
+
+  /* 02 · couple — Dua-e-Khair header (scaled to fill the phone viewport) */
+  .s-couple{background:linear-gradient(180deg,#fbf7f1,#f4f1e6); min-height:100dvh;
+    padding:28px 30px; gap:clamp(13px,2.2dvh,21px)} /* tight enough that the block never clips 100dvh */
+  .bismillah{font-family:'Amiri Quran',serif; font-weight:400; font-size:clamp(40px,12vw,52px);
+    line-height:1.9; color:#B8923E; max-width:100%}
+  .hdr-divider{width:72px; height:1px; background:rgba(184,146,62,.6); margin:16px auto}
+  .host{font-family:var(--disp); font-size:clamp(24px,7vw,30px); color:#6B5E4E; letter-spacing:.04em}
+  .hdr-line{font-family:var(--disp); font-style:italic; font-size:clamp(20px,5.5vw,25px); color:#8A7B66; margin-top:8px}
+  .dua-e-khair{font-family:var(--script); font-weight:400; font-size:clamp(48px,14vw,64px);
+    line-height:1.25; color:#7A2E2E; margin:8px 0 2px; white-space:nowrap}
+  .daughter-name{font-family:var(--script); font-weight:400; font-size:clamp(42px,12vw,56px);
+    line-height:1.2; color:#B8923E; margin-top:7px}
+  .more{ /* +72px clears Safari's collapsed bottom URL bar, which the safe-area inset does not cover */
+    position:absolute; left:0; right:0; bottom:calc(env(safe-area-inset-bottom, 0px) + 72px);
+    display:flex; flex-direction:column; align-items:center; gap:6px; cursor:pointer; z-index:3;
+    font-family:var(--disp); font-size:15.5px; letter-spacing:.06em; color:#8A7B66}
+  .more .chev{display:block; animation:chevBounce 2s ease-in-out infinite}
+  @keyframes chevBounce{0%,100%{transform:translateY(0)} 50%{transform:translateY(6px)}}
+
+  /* 03 · save the date (tightened so the couple illustration fits in 100dvh) */
+  /* sizes below are fitted to the arch's measured clear oval: blocked above scene
+     y≈169, ~180px wide at y≈210, ~242px at mid-scene, closing again below y≈726 */
+  .s-dates{background:linear-gradient(180deg,#f1f0e4,#edf0e2);
+    padding:24px 30px; gap:clamp(6px,1.1dvh,11px)}
+  /* floral arch frame — this scene only. Its paper is pure white, and white is the
+     multiply identity, so the backdrop (incl. the gradient) shows through untouched.
+     Stretched, not cover: cover would crop the side vines off a 390x844 phone. */
+  .sd-arch{position:absolute; inset:0; z-index:0; pointer-events:none;
+    background:url('/dua/assets/floral-arch.png') center/100% 100% no-repeat;
+    mix-blend-mode:multiply;
+    /* it's a backdrop, not content: never joins the scene's staggered reveal */
+    opacity:1 !important; transform:none !important; transition:none !important}
+  /* lift content above the arch — .more excluded so it keeps its own absolute anchoring */
+  .s-dates > *:not(.sd-arch):not(.more){position:relative; z-index:1}
+  /* keep the text clear of the vines that run down both edges */
+  .s-dates .lbl, .sd-line, .sd-date, .sd-time, .sd-addr{max-width:min(74vw,300px); margin-inline:auto}
+  /* below the illustration, but stopping before y≈726 where the arch's clusters close in
+     (and well clear of Safari's URL bar, which needs >= inset + 72px) */
+  .s-dates .more{bottom:calc(env(safe-area-inset-bottom, 0px) + 130px)}
+  .s-dates .lbl{font-size:clamp(12px,3.3vw,14px)}
+  .sd-line{font-family:var(--disp); font-size:clamp(17px,4.6vw,22px); color:#6B5E4E}
+  .sd-date{font-family:var(--script); font-weight:400; font-size:clamp(30px,8.6vw,40px);
+    line-height:1.3; color:#7A2E2E; margin-top:2px}
+  .sd-time{font-family:var(--disp); font-size:clamp(16px,4.4vw,20px); color:#B8923E;
+    letter-spacing:.08em}
+  .sd-divider{width:64px; height:1px; background:rgba(184,146,62,.6); margin:4px auto}
+  .sd-addr{font-family:var(--disp); font-size:clamp(15px,4.2vw,17px); color:#6B5E4E;
+    letter-spacing:.03em; line-height:1.45; text-decoration:none; display:block}
+  /* the couple animation renders through a canvas: canvas is color-managed like CSS
+     (video display pipelines aren't, esp. iOS), and it gets a true alpha edge feather */
+  /* square 1:1 — the render carries its own margins (100px above the heads), so the
+     full frame is drawn 1:1 into the canvas and can never crop */
+  .cd-vid{width:min(53vw,208px); aspect-ratio:1/1; height:auto; display:block;
+    object-fit:contain}
+  #coupleVid{position:absolute; width:2px; height:2px; opacity:0; pointer-events:none}
+
+  /* 04 · rsvp (styled to match Scene 1) */
+  .s-rsvp{background:linear-gradient(180deg,#f6f1e4,#efe7d6)}
+  .rsvp-head{font-family:var(--script); font-weight:400; font-size:clamp(36px,10vw,46px);
+    line-height:1.2; color:#7A2E2E}
+  .rsvp-sub{font-family:var(--disp); font-style:italic; font-size:clamp(18px,5vw,22px);
+    color:#6B5E4E; margin-top:8px}
+  .rsvp-btn{display:block; width:80%; max-width:340px; min-height:56px; margin:24px auto 0;
+    font-family:var(--disp); font-size:20px; letter-spacing:.08em; color:#FBF7F1;
+    background:#7A2E2E; border:0; border-radius:8px; cursor:pointer;
+    transition:transform .25s ease, opacity .25s ease}
+  .rsvp-btn:active{transform:scale(.985)}
+  .rsvp-btn[disabled]{opacity:.55; cursor:default}
+  .rsvp-note{font-family:var(--disp); font-style:italic; font-size:clamp(15px,4vw,17px);
+    color:#8A7B66; margin-top:14px}
+  .rsvp-deadline{font-family:var(--disp); font-style:italic; font-size:clamp(16px,4.5vw,19px);
+    color:#7A2E2E; margin-top:8px}
+  .form-deadline{font-family:var(--disp); font-size:14px; color:#6B5E4E;
+    margin-top:16px; text-align:center}
+  .rsvp-form{width:min(80%,340px); margin:10px auto 0; text-align:left}
+  .field{margin-top:16px}
+  .field-row{display:flex; gap:12px; align-items:flex-end}
+  .field-row .field{flex:1; min-width:0}
+  .field label{display:block; font-family:var(--disp); font-size:16px; color:#6B5E4E;
+    letter-spacing:.02em; margin-bottom:6px}
+  .field input{width:100%; background:#FBF7F1; border:1px solid #B8923E; border-radius:8px;
+    font-family:var(--disp); font-size:18px; color:var(--ink); padding:15px 16px; outline:none}
+  .field input:focus{border-color:#7A2E2E}
+  .rsvp-err{font-family:var(--disp); font-size:16px; color:#7A2E2E; margin-top:14px}
+  .rsvp-done .gold-line{width:64px; height:1px; background:rgba(184,146,62,.6); margin:0 auto 14px}
+  .done-hero{font-family:var(--script); font-size:clamp(28px,8vw,36px); color:#B8923E; line-height:1.35}
+  .done-sub{font-family:var(--disp); font-style:italic; font-size:clamp(16px,4.5vw,19px);
+    color:#6B5E4E; margin-top:8px}
+
+  /* 06 · verse */
+  .s-verse{background:radial-gradient(380px 320px at 50% 28%, #fffdf6, #f1e9d8)}
+  .s-verse{padding-top:36px; padding-bottom:36px}
+  .s-verse .seal{width:min(60vw,250px); height:auto; aspect-ratio:1}
+  .q{font-family:var(--disp); font-style:italic; font-size:clamp(17px,4.8vw,19px); line-height:1.6;
+    color:var(--ink); max-width:300px; margin-top:18px}
+  .src{font-size:11px; letter-spacing:.24em; text-transform:uppercase; color:var(--gold); margin-top:16px}
+  .sig{font-family:var(--script); font-size:clamp(38px,11vw,46px); color:var(--ink); margin-top:30px; line-height:.9}
+
+  @media(min-width:900px){ #invite{max-width:580px; margin:0 auto} }
+
+  @media (prefers-reduced-motion: reduce){
+    *{animation:none !important}
+    .scene>*{opacity:1 !important; transform:none !important; transition:none !important}
+    .gbfly path{stroke-dashoffset:0 !important; animation:none !important}
+    .gbfly .wash path{opacity:var(--op,.15) !important}
+    .gbfly .flapper{animation:none !important}
+    body.opened #openScreen{transition:opacity .4s ease}
+    #whiteOut.wo-out{transition-duration:.4s}
+  }
+</style>
+</head>
+<body>
+
+  <!-- 01 · OPENING -->
+  <div id="openScreen" role="button" tabindex="0" aria-label="Tap to open the invitation">
+    <video id="openVideo" src="/dua/assets/envelope-open.mp4" poster="/dua/assets/envelope-open-poster.jpg"
+           preload="auto" muted playsinline></video>
+    <p class="tapOpen" aria-hidden="true">tap to open</p>
+  </div>
+  <div id="whiteOut" aria-hidden="true"></div>
+
+  <!-- ambient sound: birds + stream loop, started by the same tap that opens the envelope -->
+  <audio id="ambience" src="/dua/assets/ambience.m4a" loop preload="none"></audio>
+  <button id="soundToggle" type="button" aria-label="Mute background sound" hidden></button>
+
+  <!-- gold butterfly template (retraced SVG) — instanced by JS, one hero + 9 minis -->
+  <template id="bflyTemplate">
+    <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+      <g class="flapper"><g class="hf half-src">
+        <g class="wash" style="--op:.11">
+          <path pathLength="1" d="M106 102 C118 101 140 103 152 106 C162 109 166 112 166 116 C165 126 161 138 154 148 C148 156 141 162 136 163 C128 158 120 149 114 138 C109 128 105.5 114 106 102 Z"/>
+        </g>
+        <g class="wash" style="--op:.32">
+          <path pathLength="1" d="M118 68.5 C124 60 146 52 158 49.5 C161.5 48.8 163 51 160.5 53.5 C150 58 132 66.5 122.5 72 C119.5 73.7 117.5 71.5 118 68.5 Z"/>
+          <path pathLength="1" d="M134.5 65 C140 57.5 160 53.5 166 58 C169 60.3 165 66.5 156 69.5 C147 72.4 136.5 70.5 134.5 65 Z"/>
+          <path pathLength="1" d="M152 74 C160 70 172 68 177 70.5 C179.5 72 178.5 76.5 174 79 C166 83 156 85.5 151 84 C148 83 148.5 78 152 74 Z"/>
+          <path pathLength="1" d="M125 87.5 C130 80.5 158 79 164 84 C167 86.6 160 92.5 149 93.6 C138 94.6 127 92.5 125 87.5 Z"/>
+          <path pathLength="1" d="M122 119 C124 111 143 108 149 112.5 C152.5 115 147 122.5 138 124.5 C130 126.3 123.5 124 122 119 Z"/>
+          <path pathLength="1" d="M117 134 C120 127.5 132 125.5 137 129 C140.4 131.4 136 138.5 128.5 141 C122 143.1 117.5 139.5 117 134 Z"/>
+        </g>
+        <g class="wash" style="--op:.4">
+          <path pathLength="1" d="M150.7 63.2 A1.6 1.6 0 1 0 153.9 63.2 A1.6 1.6 0 1 0 150.7 63.2 Z"/>
+          <path pathLength="1" d="M139.8 106.5 A1.2 1.2 0 1 0 142.2 106.5 A1.2 1.2 0 1 0 139.8 106.5 Z"/>
+          <path pathLength="1" d="M136.4 117.5 A1.6 1.6 0 1 0 139.6 117.5 A1.6 1.6 0 1 0 136.4 117.5 Z"/>
+          <path pathLength="1" d="M131.5 129 A2 2 0 1 0 135.5 129 A2 2 0 1 0 131.5 129 Z"/>
+          <path pathLength="1" d="M123.6 140.5 A3.4 3.4 0 1 0 130.4 140.5 A3.4 3.4 0 1 0 123.6 140.5 Z"/>
+        </g>
+        <g style="--o:1">
+        <path class="w14" pathLength="1" d="M103.3 85.4
+          C111 72 124 59 139 51.5
+          C154 44.5 170 42.4 181 43
+          C183.5 43.2 184.3 45.4 184.2 48.6
+          C184 57 183.6 66 182.8 74
+          C182 82 180.6 89 178.4 95
+          C176.4 97.8 174.8 97.6 172.7 96.2
+          C168 99.8 164.6 100.4 160.9 98.6
+          C156.6 101.8 152.6 102 149.2 100
+          C144.6 101.6 141 101.2 137.5 99.6
+          C133 101 129.4 100 125.8 98
+          C121.8 99.8 117.6 98.2 114.1 96.1
+          C111.4 97.7 108.9 96.3 107.2 95.1
+          C105.8 92 104.4 88.6 103.3 85.4 Z"/>
+        </g>
+        <g style="--o:2">
+        <path class="w14" pathLength="1" d="M104.3 100
+          C116 99.6 134 100.6 148 103.2
+          C157.5 105.2 165.5 108 168.6 111.2
+          C169.2 114.8 167 117.6 163.2 118
+          C166.6 120.4 167.4 124 164 126.4
+          C167 129 167 132.8 163.2 134.8
+          C166 137.6 165.6 141.4 161.6 142.8
+          C163.6 145.6 162.8 149 158.8 150.4
+          C160.4 153.4 159.6 156.6 156.4 159
+          C154 160.8 152.2 162.6 150.9 165
+          C149.3 167.6 147.6 170.6 146 173
+          C145.1 174.9 143.3 175.4 142.3 174.2
+          C141.4 173.1 141.9 171.4 143.3 170.7
+          C141.6 168.7 139.6 166.6 138.1 164.3
+          C137.3 163 136.8 161.5 135.5 160.2
+          C130 155 124.5 149 121 144.5
+          C115 137 110 128 107.5 119
+          C106 113 105 108 104.3 104.2 Z"/>
+        <path class="w14" pathLength="1" d="M150.9 165
+          C148 167.2 144.9 167.1 143.7 165
+          C142.5 162.9 143.9 160.4 146.6 160.1
+          C148.7 159.9 150.3 161.3 150 163.1
+          C149.8 164.4 148.5 165.2 147.3 164.7"/>
+        <path class="w14" pathLength="1" d="M135.5 160.2
+          C132 160.2 129.4 162.5 130.2 165.4
+          C131 168.2 134.6 169 136.7 167.1
+          C138.3 165.6 138 163.1 136.3 162
+          C135.1 161.3 133.6 161.7 133.2 162.9"/>
+        </g>
+        <g class="rim-fw" style="--o:3">
+          <path class="w9" pathLength="1" d="M104.6 85.6
+            C112.5 73.5 125 61.5 139.6 54.2
+            C153.5 47.4 168.5 45.3 179.8 45.8"/>
+        </g>
+        <g class="veins-fw" style="--o:3">
+          <path class="w9" pathLength="1" d="M105.8 84.8 C128 72.5 152 58 176 48.5"/>
+          <path class="w9" pathLength="1" d="M106.4 86.6 C130 77.5 156 68 181 62.5"/>
+          <path class="w9" pathLength="1" d="M107 88.6 C132 84 157 79.5 180.2 77.5"/>
+          <path class="w9" pathLength="1" d="M107.4 90.6 C130 90.6 155 90.5 176.8 91.5"/>
+          <path class="w9" pathLength="1" d="M107.4 92.2 C124 93.6 142 95.8 157.5 98.4"/>
+          <path class="w9" pathLength="1" d="M107 93.4 C118 95 130 97.4 140.9 99.8"/>
+          <path class="w9" pathLength="1" d="M106.4 94.2 C112.5 95.2 119 96.4 124.9 97.7"/>
+        </g>
+        <g class="band-fw" style="--o:4">
+          <path class="w9" pathLength="1" d="M180.9 47.9
+            C181.4 55.5 181 64 180.2 71.5
+            C179.6 78 178.6 84.5 177 90.3
+            C173.4 93.4 170.4 93.8 168.2 92.6
+            C164.8 95.4 161 95.8 158.2 94.4
+            C154.4 96.8 150.4 97.2 147.4 95.8
+            C143.6 97.4 139.6 97.6 136.6 96.2
+            C132.8 97.4 128.8 97.2 125.8 95.6
+            C122.4 96.6 118.8 96.2 116.2 94.6
+            C113.4 94.8 111 94 109.4 92.6"/>
+                  <path class="w9" pathLength="1" d="M181.9 52 Q180.4 55.5 181.5 59 Q180.1 62.5 181.1 66 Q179.7 69.5 180.6 73 Q179.2 76.5 180 80 Q178.7 83.5 179.4 87"/>
+          <path class="w9" pathLength="1" d="M174.5 91.4 C171.6 92.8 169.4 92.9 167.4 91.7 C164.4 93.4 161.6 93.6 159.2 92.3 C156 94 152.8 94.2 150 92.8 C146.6 94.4 143.2 94.5 140.4 93.1 C137 94.4 133.6 94.3 130.8 92.9 C127.6 93.9 124.4 93.6 121.9 92.2 C119.2 92.6 116.7 92.1 114.8 90.9"/>
+</g>
+        <g class="veins-hw" style="--o:3">
+          <path class="w9" pathLength="1" d="M107.8 101.8 C127 104.5 147 107.5 164.6 112.2"/>
+          <path class="w9" pathLength="1" d="M108.4 103.2 C127 108 145.5 113.5 161.8 120.6"/>
+          <path class="w9" pathLength="1" d="M108.8 104.8 C126 112 143.5 120 159.4 129.2"/>
+          <path class="w9" pathLength="1" d="M108.8 106.6 C124.5 116.5 140.5 127 155.8 138.2"/>
+          <path class="w9" pathLength="1" d="M108.4 108.4 C122.5 120 136.5 132.5 151.2 147"/>
+          <path class="w9" pathLength="1" d="M107.8 110 C119.5 123 131 137.5 144.6 156.2"/>
+          <path class="w9" pathLength="1" d="M107 111.4 C115.5 124.5 124.5 139 134.2 154.8"/>
+        </g>
+        <g class="cells-hw" style="--o:4">
+          <path class="w9" pathLength="1" d="M159.8 110.9
+            C157.2 113.2 156 116 157 118.5
+            C154.8 122.2 153.6 124.6 154.6 126.6
+            C151.8 130.4 150.4 132.8 151 134.8
+            C147.6 138.8 145.8 141 146.6 143.2
+            C142.6 147.2 140.4 149.4 140.4 151.6
+            C136.2 153.8 133.4 152.8 130.9 150.9"/>
+        </g>
+        <g class="orn-fw" style="--o:5">
+          <path class="w9" pathLength="1" d="M120.5 71 A0.5 0.5 0 1 0 121.5 71 A0.5 0.5 0 1 0 120.5 71"/>
+          <path class="w9" pathLength="1" d="M130.5 64.3 A0.5 0.5 0 1 0 131.5 64.3 A0.5 0.5 0 1 0 130.5 64.3"/>
+          <path class="w9" pathLength="1" d="M141.5 58.8 A0.5 0.5 0 1 0 142.5 58.8 A0.5 0.5 0 1 0 141.5 58.8"/>
+          <path class="w9" pathLength="1" d="M152.5 54.1 A0.5 0.5 0 1 0 153.5 54.1 A0.5 0.5 0 1 0 152.5 54.1"/>
+          <path class="w9" pathLength="1" d="M163 50.5 A0.5 0.5 0 1 0 164 50.5 A0.5 0.5 0 1 0 163 50.5"/>
+          <path class="w9" pathLength="1" d="M143.5 65 A1.5 1.5 0 1 0 146.5 65 A1.5 1.5 0 1 0 143.5 65"/>
+          <path class="w9" pathLength="1" d="M144.5 65 A0.5 0.5 0 1 0 145.5 65 A0.5 0.5 0 1 0 144.5 65"/>
+          <path class="w9" pathLength="1" d="M155.8 59.7 A1.2 1.2 0 1 0 158.2 59.7 A1.2 1.2 0 1 0 155.8 59.7"/>
+          <path class="w9" pathLength="1" d="M165.45 54.5 A0.55 0.55 0 1 0 166.55 54.5 A0.55 0.55 0 1 0 165.45 54.5"/>
+          <path class="w9" pathLength="1" d="M124.6 73.9 C124.9 72 126.8 71.2 128.2 72.2 C129.4 73.1 129.2 74.9 127.9 75.5"/>
+          <path class="w9" pathLength="1" d="M149.8 63.2 A2.5 2.5 0 1 0 154.8 63.2 A2.5 2.5 0 1 0 149.8 63.2"/>
+          <path class="w9" pathLength="1" d="M151.4 63.2 A0.9 0.9 0 1 0 153.2 63.2 A0.9 0.9 0 1 0 151.4 63.2"/>
+          <path class="w9" pathLength="1" d="M144.1 49.8 A1.9 1.9 0 1 0 147.9 49.8 A1.9 1.9 0 1 0 144.1 49.8"/>
+          <path class="w9" pathLength="1" d="M140.65 66.2 A0.55 0.55 0 1 0 141.75 66.2 A0.55 0.55 0 1 0 140.65 66.2"/>
+          <path class="w9" pathLength="1" d="M142.25 69.6 A0.55 0.55 0 1 0 143.35 69.6 A0.55 0.55 0 1 0 142.25 69.6"/>
+          <path class="w9" pathLength="1" d="M143.95 72.8 A0.55 0.55 0 1 0 145.05 72.8 A0.55 0.55 0 1 0 143.95 72.8"/>
+          <path class="w9" pathLength="1" d="M137.9 66.3
+            C140 68.9 139.8 72.5 137.3 74.4
+            C134.8 76.3 131.4 75.7 129.8 73.4
+            C128.6 71.6 129.2 69.2 131.1 68.1
+            C132.6 67.2 134.5 67.7 135.3 69.2
+            C135.9 70.4 135.4 71.9 134.2 72.5"/>
+          <path class="w9" pathLength="1" d="M165.8 95 Q168 92.2 170.2 94.6"/>
+          <path class="w9" pathLength="1" d="M154.8 97.4 Q157 94.6 159.2 97"/>
+          <path class="w9" pathLength="1" d="M143.8 98.6 Q146 95.8 148.2 98.2"/>
+          <path class="w9" pathLength="1" d="M132.8 98.4 Q135 95.6 137.2 98"/>
+          <path class="w9" pathLength="1" d="M121.8 96.9 Q124 94.2 126.2 96.6"/>
+        </g>
+        <g class="orn-hw" style="--o:5">
+          <path class="w9" pathLength="1" d="M138.9 106.5 A2.1 2.1 0 1 0 143.1 106.5 A2.1 2.1 0 1 0 138.9 106.5"/>
+          <path class="w9" pathLength="1" d="M140.5 106.5 A0.5 0.5 0 1 0 141.5 106.5 A0.5 0.5 0 1 0 140.5 106.5"/>
+          <path class="w9" pathLength="1" d="M135.1 117.5 A2.9 2.9 0 1 0 140.9 117.5 A2.9 2.9 0 1 0 135.1 117.5"/>
+          <path class="w9" pathLength="1" d="M136.4 117.5 A1.6 1.6 0 1 0 139.6 117.5 A1.6 1.6 0 1 0 136.4 117.5"/>
+          <path class="w9" pathLength="1" d="M130 129 A3.5 3.5 0 1 0 137 129 A3.5 3.5 0 1 0 130 129"/>
+          <path class="w9" pathLength="1" d="M131.5 129 A2 2 0 1 0 135.5 129 A2 2 0 1 0 131.5 129"/>
+          <path class="w9" pathLength="1" d="M121.8 140.5 A5.2 5.2 0 1 0 132.2 140.5 A5.2 5.2 0 1 0 121.8 140.5"/>
+          <path class="w9" pathLength="1" d="M123.6 140.5 A3.4 3.4 0 1 0 130.4 140.5 A3.4 3.4 0 1 0 123.6 140.5"/>
+          <path class="w9" pathLength="1" d="M124.3 141.6 A1.9 1.9 0 1 0 128.1 141.6 A1.9 1.9 0 1 0 124.3 141.6"/>
+          <path class="w9" pathLength="1" d="M166.2 113.9 C165.4 115.9 163.9 117.2 161.9 117.6"/>
+          <path class="w9" pathLength="1" d="M164.8 121.4 C164.4 123.4 162.9 125 160.7 125.7"/>
+          <path class="w9" pathLength="1" d="M164.6 129.4 C164.2 131.5 162.6 133.2 160.3 133.9"/>
+          <path class="w9" pathLength="1" d="M162.7 137.5 C162.2 139.5 160.6 141 158.3 141.6"/>
+          <path class="w9" pathLength="1" d="M159.9 145.3 C159.3 147.2 157.7 148.6 155.5 149.2"/>
+          <path class="w9" pathLength="1" d="M120.95 146.5 A0.55 0.55 0 1 0 122.05 146.5 A0.55 0.55 0 1 0 120.95 146.5"/>
+          <path class="w9" pathLength="1" d="M123.45 148.8 A0.55 0.55 0 1 0 124.55 148.8 A0.55 0.55 0 1 0 123.45 148.8"/>
+          <path class="w9" pathLength="1" d="M126.45 150.4 A0.55 0.55 0 1 0 127.55 150.4 A0.55 0.55 0 1 0 126.45 150.4"/>
+          <path class="w9" pathLength="1" d="M113 103.4
+            C116.6 102.6 119.4 104.3 119.6 106.9
+            C119.8 109 118 110.6 116.1 110.2
+            C114.6 109.9 113.8 108.4 114.5 107.1"/>
+          <path class="w9" pathLength="1" d="M111 81.5
+            C108.6 79.6 108.4 76.6 110.4 74.9
+            C112.2 73.4 114.9 74 115.9 76
+            C116.7 77.6 115.9 79.5 114.2 80"/>
+          <path class="w9" pathLength="1" d="M150.5 152.5
+            C152.8 151.3 155 152 155.7 154
+            C156.3 155.7 155.3 157.4 153.6 157.8"/>
+        </g>
+      </g></g>
+      <g transform="translate(200,0) scale(-1,1)"><g class="flapper"><g class="hf half-dst"></g></g></g>
+      <g class="bd" style="--o:0">
+        <path class="w14" pathLength="1" d="M100 81.2
+          C101.3 81.2 102.4 82.3 102.4 83.6
+          C102.4 84.9 101.3 86 100 86
+          C98.7 86 97.6 84.9 97.6 83.6
+          C97.6 82.3 98.7 81.2 100 81.2 Z"/>
+        <path class="w14" pathLength="1" d="M100 86.6
+          C102.6 88.4 103.6 92 103.4 95.5
+          C103.3 99 102 102 100 103.6
+          C98 102 96.7 99 96.6 95.5
+          C96.4 92 97.4 88.4 100 86.6 Z"/>
+        <path class="w14" pathLength="1" d="M100 103.6
+          C102.2 105.5 103 110 102.7 115
+          C102.4 121 101.5 127.5 100 133.8
+          C98.5 127.5 97.6 121 97.3 115
+          C97 110 97.8 105.5 100 103.6 Z"/>
+        <g class="orn-bd" style="--o:5">
+          <path class="w9" pathLength="1" d="M98.25 82.7 A0.65 0.65 0 1 0 99.55 82.7 A0.65 0.65 0 1 0 98.25 82.7"/>
+          <path class="w9" pathLength="1" d="M100.45 82.7 A0.65 0.65 0 1 0 101.75 82.7 A0.65 0.65 0 1 0 100.45 82.7"/>
+          <path class="w9" pathLength="1" d="M99.6 90 A0.4 0.4 0 1 0 100.4 90 A0.4 0.4 0 1 0 99.6 90"/>
+          <path class="w9" pathLength="1" d="M99.6 92.7 A0.4 0.4 0 1 0 100.4 92.7 A0.4 0.4 0 1 0 99.6 92.7"/>
+          <path class="w9" pathLength="1" d="M99.6 95.4 A0.4 0.4 0 1 0 100.4 95.4 A0.4 0.4 0 1 0 99.6 95.4"/>
+          <path class="w9" pathLength="1" d="M99.6 98.1 A0.4 0.4 0 1 0 100.4 98.1 A0.4 0.4 0 1 0 99.6 98.1"/>
+          <path class="w9" pathLength="1" d="M97.5 106.3 Q100 107.9 102.5 106.3"/>
+          <path class="w9" pathLength="1" d="M97.6 109.4 Q100 111 102.4 109.4"/>
+          <path class="w9" pathLength="1" d="M97.75 112.5 Q100 114 102.25 112.5"/>
+          <path class="w9" pathLength="1" d="M97.95 115.6 Q100 117.1 102.05 115.6"/>
+          <path class="w9" pathLength="1" d="M98.15 118.7 Q100 120.1 101.85 118.7"/>
+          <path class="w9" pathLength="1" d="M98.4 121.8 Q100 123.1 101.6 121.8"/>
+          <path class="w9" pathLength="1" d="M98.65 124.9 Q100 126.1 101.35 124.9"/>
+          <path class="w9" pathLength="1" d="M98.9 127.7 Q100 128.8 101.1 127.7"/>
+          <path class="w9" pathLength="1" d="M99.15 130.4 Q100 131.4 100.85 130.4"/>
+          <path class="w9" pathLength="1" d="M100 132.2 Q100.9 133.4 100 134.6 Q99.1 133.4 100 132.2"/>
+        </g>
+        <path class="w9" pathLength="1" d="M101.3 81.3
+          C102.5 73 103.5 64 106.5 56.5
+          C109 50.5 113.5 45.8 118.6 43.6
+          C121.6 42.3 125.4 41.4 126.9 43.5
+          C128.3 45.5 126.9 48.2 124.4 48.1
+          C122.5 48 121.4 46.5 122 45
+          C122.4 44 123.5 43.6 124.3 44.2"/>
+        <path class="w9" pathLength="1" d="M98.7 81.3
+          C97.5 73 96.5 64 93.5 56.5
+          C91 50.5 86.5 45.8 81.4 43.6
+          C78.4 42.3 74.6 41.4 73.1 43.5
+          C71.7 45.5 73.1 48.2 75.6 48.1
+          C77.5 48 78.6 46.5 78 45
+          C77.6 44 76.5 43.6 75.7 44.2"/>
+      </g>
+    </svg>
+  </template>
+
+
+  <!-- 02–06 · SCROLL STORY -->
+  <main id="invite" aria-hidden="true">
+
+    <section class="scene s-couple">
+      <p class="bismillah" dir="rtl" lang="ar">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p>
+      <div class="hdr-divider" aria-hidden="true"></div>
+      <p class="host">Mr and Mrs Rauf Chaudhry</p>
+      <p class="hdr-line">cordially invite you and your family to the</p>
+      <h1 class="dua-e-khair">Dua-e-Khair</h1>
+      <p class="hdr-line">of their beloved daughter</p>
+      <p class="daughter-name">Sarah</p>
+    </section>
+
+    <section class="scene s-dates">
+      <p class="lbl">Save the date</p>
+      <p class="sd-line">Join us for Dua</p>
+      <h2 class="sd-date">Saturday,<br>August 29th, 2026</h2>
+      <p class="sd-time">5:00 PM</p>
+      <div class="sd-divider" aria-hidden="true"></div>
+      <a class="sd-addr" href="https://maps.apple.com/?q=1101+Airport+Road,+Lynchburg,+VA+24502"
+         target="_blank" rel="noopener" aria-label="Open venue address in Maps">
+        1101 Airport Road<br>Lynchburg, VA 24502
+      </a>
+      <canvas class="cd-vid" id="coupleCanvas" width="960" height="960" aria-hidden="true"></canvas>
+      <video id="coupleVid" src="/dua/assets/couple-dua.mp4" muted playsinline preload="metadata"
+             aria-hidden="true"></video>
+      <div class="sd-arch" aria-hidden="true"></div>
+    </section>
+
+    <section class="scene s-rsvp">
+      <h2 class="rsvp-head">Kindly Respond</h2>
+      <p class="rsvp-sub">We would be honored by your presence.</p>
+
+      <button class="rsvp-btn" id="rsvpOpen" type="button">RSVP</button>
+      <p class="rsvp-note" id="rsvpNote">Kindly respond at your earliest convenience</p>
+      <p class="rsvp-deadline" id="rsvpDeadline">Please RSVP by August 5th</p>
+
+      <form class="rsvp-form" id="rsvpForm" hidden novalidate>
+        <div class="field">
+          <label for="rsvpName">Name</label>
+          <input id="rsvpName" name="name" type="text" autocomplete="name" required>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="rsvpAdults">Number of adults</label>
+            <input id="rsvpAdults" name="adults" type="number" min="1" max="20" inputmode="numeric" required>
+          </div>
+          <div class="field">
+            <label for="rsvpChildren">Number of children</label>
+            <input id="rsvpChildren" name="children" type="number" min="0" max="20" inputmode="numeric" value="0">
+          </div>
+        </div>
+        <div class="field">
+          <label for="rsvpPhone">Phone number</label>
+          <input id="rsvpPhone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required>
+        </div>
+        <p class="rsvp-err" id="rsvpErr" hidden></p>
+        <p class="form-deadline">Please RSVP by August 5th</p>
+        <button class="rsvp-btn" id="rsvpSubmit" type="submit">Submit</button>
+      </form>
+
+      <div class="rsvp-done" id="rsvpDone" hidden>
+        <div class="gold-line" aria-hidden="true"></div>
+        <p class="done-hero">Your response has been recorded</p>
+        <p class="done-sub">We look forward to celebrating with you, inshallah</p>
+      </div>
+    </section>
+
+    <section class="scene s-verse">
+      <video class="seal" id="sealVid" src="/dua/assets/monogram-draw.mp4" poster="/dua/assets/seal.png"
+             muted playsinline preload="metadata" aria-hidden="true"></video>
+      <p class="q">"And among His signs is that He created for you mates from among yourselves, that you may dwell in tranquility with them, and He has put love and mercy between your hearts."</p>
+      <p class="src">Quran 30:21</p>
+    </section>
+
+  </main>
+
+<script>
+  // ----- open (envelope video → white → invite + butterflies) -----
+  (function(){
+    var vid=document.getElementById('openVideo');
+    var screen=document.getElementById('openScreen');
+    var white=document.getElementById('whiteOut');
+    var opened=false, revealed=false;
+    var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    vid.addEventListener('error',function(){ screen.classList.add('novideo'); });
+
+    function reveal(){
+      if(revealed) return; revealed=true;
+      document.body.classList.add('opened');
+      document.getElementById('invite').setAttribute('aria-hidden','false');
+      window.scrollTo(0,0);
+      document.dispatchEvent(new CustomEvent('envelopeOpened'));
+      requestAnimationFrame(function(){ requestAnimationFrame(function(){
+        white.classList.remove('wo-in'); white.classList.add('wo-out');
+      });});
+    }
+    function whiteThenReveal(){ white.classList.add('wo-in'); setTimeout(reveal, reduce?60:380); }
+
+    function openInvite(){
+      if(opened) return; opened=true;
+      document.body.classList.add('playing');
+      if(reduce || screen.classList.contains('novideo')){ whiteThenReveal(); return; }
+      var p=vid.play();
+      if(p&&p.catch){ p.catch(function(){ whiteThenReveal(); }); }
+    }
+    vid.addEventListener('timeupdate',function(){
+      if(!opened||revealed||!vid.duration) return;
+      if(vid.currentTime>=vid.duration-0.15){ white.classList.add('wo-in'); setTimeout(reveal,260); }
+    });
+    vid.addEventListener('ended',function(){ if(opened&&!revealed){ white.classList.add('wo-in'); reveal(); } });
+    screen.addEventListener('click',openInvite);
+    screen.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();openInvite();}});
+  })();
+
+  // ----- gold butterflies: hero draws on over Scene 1, 3 minis scatter down the
+  // margins (measured lanes, never over text), hero loops back and settles -----
+  (function(){
+    var tmpl=document.getElementById('bflyTemplate');
+    var scene=document.querySelector('.s-couple');
+    if(!tmpl||!scene) return;
+    var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    function makeBfly(){
+      var el=document.createElement('div');
+      el.className='gbfly';
+      el.setAttribute('aria-hidden','true');
+      el.appendChild(tmpl.content.cloneNode(true));
+      el.querySelector('.half-dst').innerHTML=el.querySelector('.half-src').innerHTML;
+      return el;
+    }
+
+    var hero=makeBfly();
+    hero.id='bflyHero';
+    hero.classList.add('on');
+    scene.appendChild(hero);
+    if(reduce) hero.classList.add('drawn'); // permanent resting hero; both paths converge here
+
+    var fired=false;
+    function done(){ if(fired) return; fired=true; document.dispatchEvent(new CustomEvent('butterfliesDone')); }
+
+    function placeRestingMinis(){ // reduced-motion end state: minis already at rest
+      var W=innerWidth;
+      var sr=scene.getBoundingClientRect();
+      var heroW=hero.getBoundingClientRect().width;
+      var moreEl=scene.querySelector('.more');
+      if(!moreEl) return;
+      var spanR=moreEl.querySelector('span').getBoundingClientRect();
+      var moreTop=moreEl.getBoundingClientRect().top;
+      [{scale:.52,land:'left',tilt:-6},{scale:.60,land:'right',tilt:5},{scale:.44,land:'above',tilt:-3}].forEach(function(m){
+        var w=heroW*m.scale, lx, ly;
+        if(m.land==='left'){ lx=spanR.left-w/2-10; ly=spanR.top+spanR.height/2-6; }
+        else if(m.land==='right'){ lx=spanR.right+w/2+10; ly=spanR.top+spanR.height/2-6; }
+        else { lx=W*.5+30; ly=moreTop-w/2-10; }
+        lx=Math.max(w/2+4, Math.min(W-w/2-4, lx));
+        var d=makeBfly();
+        d.classList.add('on','drawn','resting');
+        d.style.width=w+'px';
+        d.style.left=(lx-w/2-sr.left)+'px';
+        d.style.top=(ly-w/2-sr.top)+'px';
+        d.style.transform='rotate('+m.tilt+'deg)';
+        scene.appendChild(d);
+      });
+    }
+
+    document.addEventListener('envelopeOpened', function(){
+      if(reduce){ placeRestingMinis(); setTimeout(done,1200); return; }
+      setTimeout(start,350); // let the white-out thin before the ink starts
+    }, {once:true});
+
+    function start(){
+      hero.classList.add('play');            // draw-on ~2.0s, lavender wash to ~2.7s
+      var FLY_AT=2850, HERO_DUR=4800;
+      var W=innerWidth, H=innerHeight;
+      var sr=scene.getBoundingClientRect();
+      var hr=hero.getBoundingClientRect();
+      var heroW=hr.width, heroCx=hr.left+heroW/2, heroCy=hr.top+heroW/2;
+
+      // measured lanes: the text block's widest edges decide every flight path
+      var texts=[].slice.call(scene.children).filter(function(el){
+        return !el.classList.contains('gbfly') && !el.classList.contains('more') && el.offsetHeight>0;
+      });
+      var L=Math.min.apply(null,texts.map(function(e){return e.getBoundingClientRect().left}));
+      var R=Math.max.apply(null,texts.map(function(e){return e.getBoundingClientRect().right}));
+      function cxAt(s){ return L-(heroW*s)/2*1.2-2; } // 1.2 = AABB slack for tilt; may go negative (edge-clipped)
+
+      // hero: lift, dip down the left lane, sweep back up, settle exactly home
+      setTimeout(function(){
+        hero.classList.add('flying');
+        hero.animate([
+          { transform:'translate(0,0) rotate(0deg) scale(1)',                                         offset:0   },
+          { transform:'translate('+(( .38*W)-heroCx)+'px,'+(-.015*H)+'px) rotate(-8deg) scale(.95)',  offset:.10 },
+          { transform:'translate('+(( .12*W)-heroCx)+'px,'+( .045*H)+'px) rotate(-12deg) scale(.78)', offset:.22 },
+          { transform:'translate('+(cxAt(.62)-heroCx)+'px,'+( .075*H)+'px) rotate(-8deg) scale(.62)', offset:.32 },
+          { transform:'translate('+(cxAt(.56)-heroCx)+'px,'+( .28*H)+'px) rotate(-14deg) scale(.56)', offset:.48 },
+          { transform:'translate('+(cxAt(.56)-heroCx)+'px,'+( .40*H)+'px) rotate(0deg) scale(.56)',   offset:.58 },
+          { transform:'translate('+(cxAt(.60)-heroCx)+'px,'+( .18*H)+'px) rotate(10deg) scale(.62)',  offset:.72 },
+          { transform:'translate('+(cxAt(.66)-heroCx)+'px,'+( .06*H)+'px) rotate(12deg) scale(.68)',  offset:.80 },
+          { transform:'translate('+(( .30*W)-heroCx)+'px,'+( .005*H)+'px) rotate(6deg) scale(.86)',   offset:.90 },
+          { transform:'translate(0,0) rotate(0deg) scale(1)',                                         offset:1   }
+        ],{duration:HERO_DUR,easing:'ease-in-out',fill:'forwards'});
+        setTimeout(function(){ hero.classList.add('resting'); hero.classList.remove('flying'); }, HERO_DUR-500);
+        setTimeout(done, HERO_DUR+200);
+      }, FLY_AT);
+
+      // 3 minis (2x bigger) emerge from the hero, sweep diagonally across the
+      // page with a loop each (cw / ccw / wide lazy), and settle around the
+      // tap-for-more affordance — beside it, never on its text
+      var moreEl=scene.querySelector('.more');
+      var spanR=moreEl?moreEl.querySelector('span').getBoundingClientRect():null;
+      var moreTop=moreEl?moreEl.getBoundingClientRect().top:H-140;
+      function landSpot(kind,w){
+        var lx,ly;
+        if(!spanR){ lx=W*.5; ly=H-140; }
+        else if(kind==='left'){ lx=spanR.left-w/2-10; ly=spanR.top+spanR.height/2-6; }
+        else if(kind==='right'){ lx=spanR.right+w/2+10; ly=spanR.top+spanR.height/2-6; }
+        else { lx=W*.5+30; ly=moreTop-w/2-10; }
+        lx=Math.max(w/2+4, Math.min(W-w/2-4, lx));
+        return [lx,ly];
+      }
+      // Each mini flies ONE continuous motion path. Waypoints (loop included) are run
+      // through Catmull-Rom -> cubic Béziers, which is C1-continuous by construction:
+      // every join's control points are collinear with their anchor, so there are no
+      // corners. offset-rotate makes them bank into turns instead of sliding sideways.
+      // Centripetal (alpha=0.5) Catmull-Rom, not uniform: waypoint spacing here is very
+      // uneven (tight loop samples next to long glides) and uniform CR overshoots into
+      // tight kinks at those joins. Centripetal is provably free of cusps and loops.
+      function smoothPath(pts){
+        function dpow(a,b){ var dx=b[0]-a[0], dy=b[1]-a[1];
+          return Math.pow(Math.sqrt(dx*dx+dy*dy)||1e-6, 0.5); }
+        var d='M '+pts[0][0].toFixed(1)+' '+pts[0][1].toFixed(1);
+        for(var i=0;i<pts.length-1;i++){
+          var p0=pts[i>0?i-1:0], p1=pts[i], p2=pts[i+1], p3=pts[i+2<pts.length?i+2:pts.length-1];
+          var d1=dpow(p0,p1), d2=dpow(p1,p2), d3=dpow(p2,p3), c1=[0,0], c2=[0,0];
+          for(var k=0;k<2;k++){
+            c1[k]=(d1*d1*p2[k] - d2*d2*p0[k] + (2*d1*d1 + 3*d1*d2 + d2*d2)*p1[k]) / (3*d1*(d1+d2));
+            c2[k]=(d3*d3*p1[k] - d2*d2*p3[k] + (2*d3*d3 + 3*d3*d2 + d2*d2)*p2[k]) / (3*d3*(d3+d2));
+          }
+          d+=' C '+c1[0].toFixed(1)+' '+c1[1].toFixed(1)+' '+c2[0].toFixed(1)+' '+c2[1].toFixed(1)
+            +' '+p2[0].toFixed(1)+' '+p2[1].toFixed(1);
+        }
+        return d;
+      }
+      // The curl is sampled as waypoints on the SAME path, never a separate stage.
+      // Its sweep is solved so the exit tangent already points at the next waypoint —
+      // otherwise the loop finishes heading backwards and the join becomes a cusp.
+      function loopPts(cx,cy,r,dir,from,to){
+        var a0=Math.atan2(from[1]-cy, from[0]-cx);
+        var aExit=Math.atan2(to[1]-cy, to[0]-cx) - dir*Math.PI/2;   // tangent there aims at `to`
+        var delta=aExit-a0;
+        if(dir>0){ while(delta<=0) delta+=2*Math.PI; while(delta>2*Math.PI) delta-=2*Math.PI; }
+        else     { while(delta>=0) delta-=2*Math.PI; while(delta<-2*Math.PI) delta+=2*Math.PI; }
+        var sweep=delta+dir*2*Math.PI;                               // a full turn, then align
+        var n=Math.max(10, Math.round(Math.abs(sweep)/(Math.PI/5))); // ~36deg per sample
+        var out=[];
+        for(var k=1;k<=n;k++){ var a=a0+(k/n)*sweep; out.push([cx+r*Math.cos(a), cy+r*Math.sin(a)]); }
+        return out;
+      }
+      var canPath = window.CSS && CSS.supports && CSS.supports('offset-path','path("M 0 0 L 1 1")');
+
+      var minis=[
+        {scale:.52, delay:FLY_AT+150, dur:5600, land:'left',  fl:'.5s',  bob:'2.0s', loopR:44, dir:1},
+        {scale:.60, delay:FLY_AT+450, dur:6200, land:'right', fl:'.56s', bob:'2.4s', loopR:50, dir:-1},
+        {scale:.44, delay:FLY_AT+750, dur:6800, land:'above', fl:'.44s', bob:'1.8s', loopR:58, dir:-1}
+      ];
+      minis.forEach(function(m){
+        var w=heroW*m.scale;
+        var d=makeBfly();
+        d.classList.add('on','drawn','mini');
+        d.style.width=w+'px';
+        d.style.setProperty('--fl',m.fl);
+        d.style.setProperty('--bob',m.bob);
+        var spot=landSpot(m.land,w);
+        var S=[heroCx-sr.left, heroCy-sr.top];          // hero's centre, scene coords
+        var L=[spot[0]-sr.left, spot[1]-sr.top];        // landing centre
+
+        if(!canPath){                                    // no motion-path support: just rest there
+          d.style.left=(L[0]-w/2)+'px'; d.style.top=(L[1]-w/2)+'px';
+          d.classList.add('resting'); scene.appendChild(d); return;
+        }
+
+        var side=(m.land==='left')?-1:1;
+        function lerp(a,b,t){ return a+(b-a)*t; }
+        var mid1=[lerp(S[0],L[0],.18)+side*20, lerp(S[1],L[1],.16)];
+        var mid2=[lerp(S[0],L[0],.42)+side*32, lerp(S[1],L[1],.34)];
+        var lc  =[lerp(S[0],L[0],.60)+side*26, lerp(S[1],L[1],.53)];
+        var post=[lerp(S[0],L[0],.82)-side*12, lerp(S[1],L[1],.76)];
+        var pts=[S,mid1,mid2].concat(loopPts(lc[0],lc[1],m.loopR,m.dir,mid2,post),[post,L]);
+
+        d.style.left='0'; d.style.top='0';
+        d.style.offsetPath='path("'+smoothPath(pts)+'")';
+        d.style.offsetRotate='auto 90deg';               // sprite faces up; +90 aligns it to the tangent
+        d.style.offsetAnchor='50% 50%';
+        d.style.willChange='offset-distance, transform';
+        d.style.opacity='0';
+        scene.appendChild(d);
+
+        // long tail on the easing = decelerating into the landing over the final ~1s
+        var anim=d.animate([{offsetDistance:'0%'},{offsetDistance:'100%'}],
+          {duration:m.dur, delay:m.delay, easing:'cubic-bezier(.35,0,.15,1)', fill:'both'});
+        d.animate([{opacity:0, transform:'scale(.6)'},{opacity:1, transform:'scale(1)'}],
+          {duration:340, delay:m.delay, easing:'ease-out', fill:'both'});
+
+        setTimeout(function(){ d.classList.add('flying'); }, m.delay);
+        setTimeout(function(){ d.classList.add('settling'); d.classList.remove('flying'); },
+          m.delay+m.dur-1000);
+        anim.onfinish=function(){ d.classList.add('resting'); d.classList.remove('settling','flying'); };
+      });
+    }
+  })();
+
+  // ----- couple illustration (save-the-date) — canvas-rendered, feathered edges,
+  //       plays once when the scene appears -----
+  (function(){
+    var v=document.getElementById('coupleVid');
+    var canvas=document.getElementById('coupleCanvas');
+    if(!v||!canvas) return;
+    var W=960, H=960;                       // square: the full frame, drawn 1:1, never cropped
+    var ctx=canvas.getContext('2d');
+
+    // alpha feather so the artwork dissolves into the page instead of ending on a hard
+    // edge. Sized to the render's own margins (content spans y 100–918, x 176–767).
+    var mask=document.createElement('canvas'); mask.width=W; mask.height=H;
+    var m=mask.getContext('2d');
+    m.fillStyle='#fff'; m.fillRect(0,0,W,H);
+    m.globalCompositeOperation='destination-out';
+    var FT=60, FS=48, FB=34, g;
+    g=m.createLinearGradient(0,0,0,FT);   g.addColorStop(0,'rgba(0,0,0,1)'); g.addColorStop(1,'rgba(0,0,0,0)'); m.fillStyle=g; m.fillRect(0,0,W,FT);
+    g=m.createLinearGradient(0,H,0,H-FB); g.addColorStop(0,'rgba(0,0,0,1)'); g.addColorStop(1,'rgba(0,0,0,0)'); m.fillStyle=g; m.fillRect(0,H-FB,W,FB);
+    g=m.createLinearGradient(0,0,FS,0);   g.addColorStop(0,'rgba(0,0,0,1)'); g.addColorStop(1,'rgba(0,0,0,0)'); m.fillStyle=g; m.fillRect(0,0,FS,H);
+    g=m.createLinearGradient(W,0,W-FS,0); g.addColorStop(0,'rgba(0,0,0,1)'); g.addColorStop(1,'rgba(0,0,0,0)'); m.fillStyle=g; m.fillRect(W-FS,0,FS,H);
+
+    function present(src){
+      ctx.clearRect(0,0,W,H);
+      ctx.drawImage(src,0,0,W,H);
+      ctx.globalCompositeOperation='destination-in';
+      ctx.drawImage(mask,0,0);
+      ctx.globalCompositeOperation='source-over';
+    }
+
+    var activated=false, raf=null;
+    var poster=new Image();
+    poster.src='/dua/assets/couple-dua-poster.jpg';
+    poster.onload=function(){ if(!activated) present(poster); };
+
+    function loop(){
+      try{ present(v); }catch(e){}
+      if(v.ended||v.paused){ raf=null; return; }   // canvas holds the last drawn frame
+      raf=requestAnimationFrame(loop);
+    }
+    function startLoop(){ if(raf) cancelAnimationFrame(raf); raf=requestAnimationFrame(loop); }
+
+    if(window.matchMedia('(prefers-reduced-motion: reduce)').matches) return; // feathered poster only
+
+    // PART A — prime inside the first tap-for-more gesture: iOS only allows
+    // programmatic play() on a video that has already played within a user gesture
+    var primed=false;
+    function prime(){
+      if(primed) return; primed=true;
+      try{
+        var p=v.play();
+        v.pause(); v.currentTime=0;               // unlock registered; rewind silently
+        if(p&&p.catch) p.catch(function(err){
+          if(err && err.name==='NotAllowedError') primed=false; // real refusal: retry next tap
+        });
+      }catch(e){ primed=false; }
+    }
+    document.addEventListener('click',function(e){
+      if(e.target && e.target.closest && e.target.closest('.more')) prime();
+    },true);
+    document.addEventListener('keydown',function(e){
+      if((e.key==='Enter'||e.key===' ') && e.target && e.target.closest && e.target.closest('.more')) prime();
+    },true);
+
+    // PART B — every time the scene becomes active, restart from frame 0
+    function activate(){
+      activated=true;
+      v.currentTime=0;
+      var p=v.play();                              // no loop: ends holding the final frame
+      if(p&&p.then){ p.then(startLoop).catch(function(){ present(poster); }); }
+      else startLoop();
+    }
+    var cio=new IntersectionObserver(function(es){
+      es.forEach(function(en){
+        if(en.isIntersecting){ activate(); }
+        else if(!v.paused){ v.pause(); }           // left the scene mid-play; next entry restarts
+      });
+    },{threshold:.5});
+    cio.observe(canvas);
+  })();
+
+  // ----- ambient sound: fades in on the envelope tap, loops for the visit -----
+  (function(){
+    var amb=document.getElementById('ambience');
+    var btn=document.getElementById('soundToggle');
+    var os=document.getElementById('openScreen');
+    if(!amb||!btn||!os) return;
+    var SPK='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#B8923E" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6.5 9H3v6h3.5L11 19V5Z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18 6a8.5 8.5 0 0 1 0 12"/></svg>';
+    var MUT='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#B8923E" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6.5 9H3v6h3.5L11 19V5Z"/><line x1="15" y1="9" x2="21" y2="15"/><line x1="21" y1="9" x2="15" y2="15"/></svg>';
+    btn.innerHTML=SPK;
+    var started=false, muted=false, fadeTimer=null;
+    function fadeTo(target,ms){
+      clearInterval(fadeTimer);
+      var step=(target-amb.volume)/(ms/100);
+      fadeTimer=setInterval(function(){
+        var v=amb.volume+step;
+        if((step>0&&v>=target)||(step<0&&v<=target)){ amb.volume=target; clearInterval(fadeTimer); }
+        else amb.volume=v;
+      },100);
+    }
+    function startOnce(){
+      if(started) return; started=true;
+      amb.volume=0;
+      var p=amb.play();
+      if(p&&p.then){
+        p.then(function(){ btn.hidden=false; fadeTo(0.25,2000); })
+         .catch(function(){}); // some in-app browsers refuse — never block the invite
+      } else { btn.hidden=false; fadeTo(0.25,2000); }
+    }
+    os.addEventListener('click',startOnce);
+    os.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' ') startOnce(); });
+    btn.addEventListener('click',function(e){
+      e.stopPropagation();
+      muted=!muted; amb.muted=muted;
+      btn.innerHTML=muted?MUT:SPK;
+      btn.setAttribute('aria-label',muted?'Unmute background sound':'Mute background sound');
+    });
+    document.addEventListener('visibilitychange',function(){
+      if(!started) return;
+      if(document.hidden){ amb.pause(); }
+      else{ var p=amb.play(); if(p&&p.catch)p.catch(function(){}); }
+    });
+  })();
+
+  // ----- "tap for more information" affordance — every scene but the last -----
+  (function(){
+    var scenes=[].slice.call(document.querySelectorAll('.scene'));
+    scenes.forEach(function(scene,i){
+      if(i===scenes.length-1) return; // final (verse) scene stays clean
+      var next=scenes[i+1];
+      var el=document.createElement('div');
+      el.className='more';
+      el.setAttribute('role','button');
+      el.setAttribute('tabindex','0');
+      el.setAttribute('aria-label','Continue to next section');
+      el.innerHTML='<svg class="chev" width="20" height="12" viewBox="0 0 20 12" fill="none" aria-hidden="true">'
+        +'<path d="M2 2l8 8 8-8" stroke="#B8923E" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+        +'<span>Tap for more information</span>';
+      function goNext(){
+        var smooth=!window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        next.scrollIntoView({behavior:smooth?'smooth':'auto'});
+      }
+      el.addEventListener('click',goNext);
+      el.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();goNext();}});
+      scene.appendChild(el);
+    });
+  })();
+
+  // ----- RSVP form (Supabase REST, dependency-free) -----
+  (function(){
+    var open=document.getElementById('rsvpOpen');
+    if(!open) return;
+    var note=document.getElementById('rsvpNote');
+    var form=document.getElementById('rsvpForm');
+    var doneBox=document.getElementById('rsvpDone');
+    var err=document.getElementById('rsvpErr');
+    var submit=document.getElementById('rsvpSubmit');
+    // keep taps inside the form from reaching anything else
+    ['click','touchstart','pointerdown'].forEach(function(t){
+      form.addEventListener(t,function(e){e.stopPropagation();});
+    });
+    open.addEventListener('click',function(e){
+      e.stopPropagation();
+      open.hidden=true; note.hidden=true; form.hidden=false;
+      var dl=document.getElementById('rsvpDeadline'); if(dl) dl.hidden=true;
+      document.getElementById('rsvpName').focus();
+    });
+    function showErr(msg){ err.textContent=msg; err.hidden=false; }
+    form.addEventListener('submit',function(e){
+      e.preventDefault(); e.stopPropagation();
+      err.hidden=true;
+      var name=document.getElementById('rsvpName').value.trim();
+      var adults=Number(document.getElementById('rsvpAdults').value);
+      var childrenRaw=document.getElementById('rsvpChildren').value.trim();
+      var children=childrenRaw===''?0:Number(childrenRaw);
+      var phone=document.getElementById('rsvpPhone').value.trim();
+      if(!name||!phone||!adults||adults<1||adults>20||isNaN(children)||children<0||children>20){
+        showErr('Please complete all fields (adults 1–20, children 0–20)');
+        return;
+      }
+      submit.disabled=true;
+      fetch('https://hlowtafumutjxjbanjpe.supabase.co/rest/v1/rsvps',{
+        method:'POST',
+        headers:{
+          'apikey':'sb_publishable_3Js0qnxWpNpy65gQQz3GZQ_lY8GAweK',
+          'Authorization':'Bearer sb_publishable_3Js0qnxWpNpy65gQQz3GZQ_lY8GAweK',
+          'Content-Type':'application/json',
+          'Prefer':'return=minimal'
+        },
+        body:JSON.stringify({name:name, adults:adults, children:children, phone:phone, event:'dua-e-khair'})
+      }).then(function(res){
+        if(res.status===201){ form.hidden=true; doneBox.hidden=false; }
+        else{ throw new Error('rsvp status '+res.status); }
+      }).catch(function(){
+        submit.disabled=false;
+        showErr('Something went wrong — please try again');
+      });
+    });
+  })();
+
+  // ----- monogram draw-on (last scene) — plays once when the scene appears -----
+  (function(){
+    var v=document.getElementById('sealVid'); if(!v) return;
+    function toImg(){
+      if(!v.parentNode) return;
+      var img=document.createElement('img');
+      img.className='seal'; img.src='/dua/assets/seal.png'; img.alt='';
+      v.parentNode.replaceChild(img,v);
+    }
+    if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){ toImg(); return; }
+    v.addEventListener('error',toImg);
+    var vio=new IntersectionObserver(function(es){
+      es.forEach(function(en){
+        if(en.isIntersecting){
+          vio.disconnect();
+          var p=v.play();
+          if(p&&p.catch) p.catch(toImg);
+        }
+      });
+    },{threshold:.5});
+    vio.observe(v);
+  })();
+
+  // ----- gentle scroll reveal -----
+  var io=new IntersectionObserver(function(es){
+    es.forEach(function(e){ if(e.isIntersecting) e.target.classList.add('in'); });
+  },{threshold:.18});
+  document.querySelectorAll('.scene').forEach(function(s){io.observe(s);});
+</script>
+</body>
+</html>
