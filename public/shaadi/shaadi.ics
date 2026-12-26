@@ -1,0 +1,20 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Sarah and Sohab//Shaadi//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:shaadi-20270430@sarah-sohab
+DTSTAMP:20261226T060000Z
+DTSTART:20270430T220000Z
+DTEND:20270501T030000Z
+SUMMARY:Sarah & Sohab's Wedding
+LOCATION:The Bellevue Conference & Event Center\, 43350 John Mosby Hwy\, C
+ hantilly\, VA 20152
+DESCRIPTION:6:00 PM  Baraat begins\n6:30 PM  Mocktail hour\n7:30 PM  Every
+ one finds their seats\n7:45 PM  Groom's entrance with the baraat party\n8
+ :00 PM  Bride's entrance and speeches\n8:30 PM  Dinner and pictures\n9:30
+  PM  Rasms and cake cutting\n10:30 PM  Rukhsati\n\nDress code: Black Tie 
+ Formal\nPlease RSVP by Sunday\, February 28th\, 2027
+END:VEVENT
+END:VCALENDAR

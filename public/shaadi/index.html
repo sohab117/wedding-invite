@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sarah &amp; Sohab</title>
+<meta property="og:url" content="https://wedding-invite-rho-teal.vercel.app/shaadi">
+<meta name="robots" content="noindex">
+<meta property="og:title" content="Sarah &amp; Sohab">
+<meta property="og:description" content="You are invited to our wedding. Friday, April 30th, 2027">
+<meta property="og:image" content="https://wedding-invite-rho-teal.vercel.app/shaadi/share.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="1200">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Pinyon+Script&display=swap" rel="stylesheet">
+<style>
+/* ---------- the frame ----------
+   Everything is measured in --u: one unit = 1/390 of the picture's width. The scenes exist at six heights (HTS in the
+   script) that share one bottom half. layout() picks the one nearest the phone's screen. */
+:root{--gold:#7d5a1e;--ink:#46351b;--soft:#574528;--sx:50%;--sy:45%;
+  /* timeline, ms from the tap: set from SEQ in the script */
+  --c0:0ms;--b0:0ms;--slide:0ms;--g0:0ms;--gate:0ms;--h0:0ms}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%;overflow:hidden;background:#efe4d7;-webkit-tap-highlight-color:transparent}
+#stage{position:fixed;inset:0;margin:0 auto;width:min(100vw,calc(100dvh / 1.6));height:100dvh;overflow:hidden;background:#f3e8dc;color:var(--ink);
+  font-family:'Cormorant Garamond',Georgia,serif;font-variant-numeric:lining-nums;user-select:none;-webkit-user-select:none}
+.art,.envf{position:absolute;left:50%;width:calc(var(--u)*390);transform:translateX(-50%)}
+.art{bottom:0;height:calc(var(--u)*var(--hp))}                                  /* pinned to the bottom: the garden and peacock are never cut */
+.envf{bottom:calc(var(--u)*(var(--hp) - 845)/2);height:calc(var(--u)*845)}      /* the envelope moves with it, so the flap clip lines up */
+.fill{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none}
+
+/* ---------- two scenes, one above the other. Locked until the words are written, then it scrolls ---------- */
+#scroll{position:absolute;inset:0;overflow:hidden;isolation:isolate;-webkit-overflow-scrolling:touch;scrollbar-width:none;overscroll-behavior:none}
+#scroll::-webkit-scrollbar{display:none}
+.open #scroll{overflow-y:auto;scroll-snap-type:y mandatory}
+.gliding #scroll,.free #scroll{scroll-snap-type:none!important}   /* free: inside the evening nothing snaps, it just scrolls */
+.scene{position:relative;height:100%;overflow:hidden;scroll-snap-align:start;scroll-snap-stop:always}
+
+/* ---------- the garden ---------- */
+#water{position:absolute;left:calc(var(--u)*70.98);bottom:calc(var(--u)*58);width:calc(var(--u)*200.4);height:calc(var(--u)*83.5);pointer-events:none}
+.gates{position:absolute;inset:0;perspective:calc(var(--u)*1500);perspective-origin:50% calc(100% - var(--u)*150);pointer-events:none}
+.gate{position:absolute;left:calc(var(--u)*18.22);bottom:calc(var(--u)*53.03);width:calc(var(--u)*181.57);height:calc(var(--u)*398.5);
+  transform-origin:8.5% 50%;will-change:transform;backface-visibility:visible}
+.gate img{width:100%;height:100%;display:block}
+.gate.r{left:auto;right:calc(var(--u)*18.22);transform-origin:91.5% 50%}
+.gate.r img{transform:scaleX(-1)}
+.pea{position:absolute;right:0;bottom:0;width:calc(var(--u)*172.87);height:calc(var(--u)*202.1);pointer-events:none}
+#petals{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.run .gate.l{animation:gateL var(--gate) cubic-bezier(.45,.02,.2,1) var(--g0) both}
+.run .gate.r{animation:gateR var(--gate) cubic-bezier(.45,.02,.2,1) var(--g0) both}
+@keyframes gateL{to{transform:rotateY(77deg)}}
+@keyframes gateR{to{transform:rotateY(-77deg)}}
+
+/* ---------- the envelope (your v10: still, light-up, flap fold, slide) ---------- */
+#envl{position:absolute;inset:0;overflow:hidden}
+#fold{opacity:0}
+#env{position:absolute;inset:0;will-change:transform}
+#envShadow{opacity:0}
+#pdim{position:absolute;inset:0;display:block;background:rgba(64,48,22,.1);opacity:0;pointer-events:none}
+.run #pdim{animation:fadeIn 800ms linear 800ms both,fadeOut 500ms ease var(--c0) forwards}
+.run.has-fold #fold{animation:fadeIn 220ms linear calc(var(--c0) - 220ms) forwards,gone 110ms linear var(--b0) forwards}
+.run.has-fold #still{animation:gone 1ms linear calc(var(--c0) + 80ms) forwards}
+.run:not(.has-fold) #still{animation:gone 700ms ease calc(var(--b0) - 700ms) forwards}
+.run #envShadow{animation:fadeIn 400ms ease var(--b0) both}
+.run #env{animation:slide var(--slide) cubic-bezier(.5,0,.75,.6) var(--b0) both}
+.run #pa{animation:gone 1ms linear var(--c0) forwards}
+@keyframes slide{to{transform:translateY(108%);visibility:hidden}}
+@keyframes fadeIn{to{opacity:1}}
+@keyframes gone{to{opacity:0;visibility:hidden}}
+#pa{position:absolute;inset:0}
+.hint{position:absolute;left:0;right:0;top:calc(var(--sy) + var(--u)*98);text-align:center;font:italic 500 calc(var(--u)*17)/1 'Cormorant Garamond',serif;color:#7b5c26;letter-spacing:.03em}
+.run .hint{animation:fadeOut 250ms ease both}
+  /* ================= the seal ignites, then the sheen runs through the lace (04, beats 1 and 2) ================= */
+  .pa > *{position:absolute;inset:0}
+  /* the sheen is drawn by the script into this canvas: gilding on the relief itself, no glow patches, no sparkles */
+  #cvSheen{width:100%;height:100%;display:block;pointer-events:none}
+  /* gold on the seal only ever shows through the seal's own emboss mask (set from JS) */
+  .gild{overflow:hidden;-webkit-mask-size:100% 100%;mask-size:100% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat}
+  .gild i{position:absolute;display:block}
+  .sg{inset:0;opacity:0;background:linear-gradient(160deg,#fffef6,#fff6d6 55%,#fff0c0)}      /* the monogram going white-hot */
+  .sgg{background:#fff0c0}                                                               /* ...and its tight glow (a blurred copy of the same mask) */
+  /* the disc inside the inner ring fills pale yellow, then drains from the centre outward. The glow never leaves the seal. */
+  .seal-face{inset:auto !important;display:block;left:var(--sx) !important;top:var(--sy) !important;width:calc(var(--seal-d) * var(--ri,.8));aspect-ratio:1;
+    border-radius:50%;opacity:0;transform:translate(-50%,-50%)}
+  .sf1{background:radial-gradient(closest-side,rgba(255,250,214,.24) 0,rgba(255,247,204,.2) 70%,rgba(255,242,190,.16) 100%)}
+  .sf2{background:radial-gradient(closest-side,rgba(255,240,170,0) 0,rgba(255,240,170,0) 42%,rgba(255,236,160,.26) 82%,rgba(255,232,150,.36) 100%)}
+  /* comet, ignition ring and rim outline. viewBox: 50 units = the seal's radius. */
+  .seal-fx{inset:auto !important;display:block;left:var(--sx) !important;top:var(--sy) !important;width:calc(var(--seal-d) * 1.2);aspect-ratio:1;
+    overflow:visible;transform:translate(-50%,-50%)}
+  .seal-fx circle{fill:none;stroke-linecap:round}
+  .cm{opacity:0}
+  .cm .tl{stroke:#c9a04a;stroke-width:1.2;opacity:.5;stroke-dasharray:110 400;stroke-dashoffset:110}
+  .cm .md{stroke:#deb556;stroke-width:1.7;opacity:.85;stroke-dasharray:52 400;stroke-dashoffset:52}
+  .cm .hd{stroke:#fff0c0;stroke-width:2.3;stroke-dasharray:14 400;stroke-dashoffset:14;filter:drop-shadow(0 0 1.6px rgba(255,222,130,.95))}
+  .ign-ring{stroke:#f6dc8e;stroke-width:1;opacity:0;filter:drop-shadow(0 0 2px rgba(255,220,130,.95))}
+  .rim-out{stroke:url(#gRim);stroke-width:1.5;opacity:0;filter:drop-shadow(0 0 1.2px rgba(240,200,110,.85))}
+  /* the tap target IS the seal: a button over it, with two slow rings breathing off its rim as the hint */
+  .tapseal{inset:auto !important;display:block;left:var(--sx) !important;top:var(--sy) !important;width:calc(var(--seal-d) * 1.12);aspect-ratio:1;
+    transform:translate(-50%,-50%);border-radius:50%;border:0;padding:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent;outline-offset:6px}
+  .tapseal i{position:absolute;inset:5%;display:block;border-radius:50%;border:1.5px solid rgba(206,166,82,.8);opacity:0;
+    box-shadow:0 0 10px 1px rgba(232,198,120,.35);animation:hint 2800ms cubic-bezier(.2,.5,.3,1) infinite}
+  .tapseal i + i{animation-delay:1400ms}
+  @keyframes hint{0%{opacity:0;transform:scale(.9)} 20%{opacity:.7} 100%{opacity:0;transform:scale(1.34)}}
+  .run .tapseal{pointer-events:none}
+  .run .tapseal i{animation:fadeOut 180ms ease-out 0ms both}
+
+  /* one clockwise lap in about a second: head angle = 360 deg x (t - 80 ms). The comet rides the inner ring (A),
+     jumps out to the rim along its lower edge (B), then climbs the left side back on the inner ring (C). */
+  .run .cm .tl{animation:cometTl 960ms linear 80ms both}
+  .run .cm .md{animation:cometMd 960ms linear 80ms both}
+  .run .cm .hd{animation:cometHd 960ms linear 80ms both}
+  .run .cmA{animation:gateA 1100ms linear 0ms both}
+  .run .cmB{animation:gateB 1100ms linear 0ms both}
+  .run .cmC{animation:gateC 1100ms linear 0ms both}
+  .run .sg      {animation:ignite 480ms linear 1000ms both}       /* peak 1200, back to gold by 1480 */
+  .run .sf1     {animation:face1 400ms linear 1070ms both}
+  .run .sf2     {animation:face2 330ms linear 1150ms both}
+  .run .ign-ring{animation:ignRing 420ms linear 1100ms both}      /* thick glowing inner ring */
+  .run .rim-out {animation:rimOut 460ms linear 1360ms both}       /* the outline pushed out to the rim, gone by 1820 */
+  @keyframes cometTl{from{stroke-dashoffset:110} to{stroke-dashoffset:-235}}
+  @keyframes cometMd{from{stroke-dashoffset:52} to{stroke-dashoffset:-293}}
+  @keyframes cometHd{from{stroke-dashoffset:14} to{stroke-dashoffset:-331}}
+  @keyframes gateA{0%,7.3%{opacity:0} 11.8%,42.7%{opacity:1} 50.9%,100%{opacity:0}}
+  @keyframes gateB{0%,43.6%{opacity:0} 49.1%,74.5%{opacity:1} 81.8%,100%{opacity:0}}
+  @keyframes gateC{0%,77.3%{opacity:0} 81.8%,90.9%{opacity:1} 98.2%,100%{opacity:0}}
+  @keyframes ignite{0%{opacity:0} 42%{opacity:1} 56%{opacity:1} 100%{opacity:0}}
+  @keyframes face1{0%{opacity:0} 32%{opacity:1} 50%{opacity:1} 100%{opacity:0}}
+  @keyframes face2{0%{opacity:0} 30%{opacity:1} 55%{opacity:1} 100%{opacity:0}}
+  @keyframes ignRing{0%{opacity:0;stroke-width:1.2} 24%{opacity:1;stroke-width:3.2} 55%{opacity:1;stroke-width:2.8} 100%{opacity:0;stroke-width:1.2}}
+  @keyframes rimOut{0%{opacity:0} 30%{opacity:1} 52%{opacity:1} 100%{opacity:0}}
+  @keyframes fadeOut{to{opacity:0}}
+  @keyframes paOff{to{opacity:0;visibility:hidden}}
+  /* the one clock everything reads (the script draws the sheen and drives the clips from it) */
+  
+  @keyframes clock{from{outline-offset:0px} to{outline-offset:0px}}
+
+
+
+/* ---------- the opening: your logo draws itself, then settles into the blank wax ---------- */
+#blank{position:absolute;display:none;left:32.394%;top:36.999%;width:35.211%}
+#veil{position:absolute;inset:0;background:rgb(247,241,233);display:none;pointer-events:none}
+#logoF{display:none;pointer-events:none}
+#logo{position:absolute;left:34.263%;top:38.559%;width:32.692%;transform-origin:0 0;will-change:transform}
+#skip{position:absolute;inset:0;display:none;width:100%;border:0;background:none;cursor:pointer}
+.intro #blank,.intro #veil,.intro #logoF,.intro #skip{display:block}
+.intro .hint{opacity:0}
+.landed .hint{animation:fadeIn 700ms ease 250ms both}
+.landed .sg{animation:glint 1100ms ease-out both}
+.run .hint{animation:fadeOut 250ms ease both}
+@keyframes glint{0%{opacity:0}22%{opacity:.6}100%{opacity:0}}
+
+/* ---------- the words, in the sky ---------- */
+.sky{position:absolute;left:calc(var(--u)*36);right:calc(var(--u)*36);top:calc(var(--u)*(74 + var(--air)*16 + var(--drop)));bottom:calc(var(--u)*(244 + var(--air)*8));
+  display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:calc(var(--u)*(6 + var(--air)*9));text-align:center}
+#p2{gap:calc(var(--u)*(7 + var(--air)*8));top:calc(var(--u)*(64 + var(--air)*22 + var(--drop)))}
+#p2 .grp{gap:calc(var(--u)*(1 + var(--air)*1.5))}
+.sky p,.sky a,.sky button{flex:none}
+.sky .grp{display:flex;flex-direction:column;align-items:center;gap:calc(var(--u)*(1 + var(--air)*3))}
+.bism{margin-bottom:calc(var(--u)*(7 - var(--air)*3));font-family:'Amiri Quran',serif;font-size:calc(var(--u)*24);line-height:1.5;color:var(--gold);white-space:nowrap}
+.line.inv{font-size:calc(var(--u)*(20 + var(--air)));line-height:1.3;color:var(--ink);white-space:nowrap}
+.line{font-style:italic;font-weight:500;font-size:calc(var(--u)*(16.5 + var(--air)));line-height:1.2;color:var(--soft)}
+.par{font-style:italic;font-weight:500;font-size:calc(var(--u)*(17.6 + var(--air)*1.2));line-height:1.2;color:var(--ink);white-space:nowrap}
+.name{display:block;width:calc(var(--u)*260);height:calc(var(--u)*48);overflow:visible}
+.name text{font-family:'Pinyon Script',cursive}
+.name .nd{fill:none;stroke:var(--gold);stroke-width:.9;stroke-dasharray:var(--L);stroke-dashoffset:var(--L)}
+.name .nf{fill:var(--gold);opacity:0}
+.h{opacity:0;filter:blur(calc(var(--u)*5))}
+.run .h{animation:write 900ms ease-out calc(var(--h0) + var(--d)) both}
+@keyframes write{to{opacity:1;filter:blur(0)}}
+.run .nd{animation:nDraw 640ms cubic-bezier(.4,0,.3,1) calc(var(--h0) + var(--nd)) both,nOff 420ms ease-out calc(var(--h0) + var(--nd) + 520ms) forwards}
+.run .nf{animation:fadeIn 460ms ease-out calc(var(--h0) + var(--nd) + 360ms) both}
+@keyframes nDraw{from{stroke-dashoffset:var(--L)} to{stroke-dashoffset:calc(var(--L) - var(--P))}}
+@keyframes nOff{to{stroke-opacity:0}}
+.lnk{appearance:none;background:none;border:0;color:#6d5426;font:600 calc(var(--u)*16.5)/1.1 'Cormorant Garamond',serif;letter-spacing:.03em;
+  min-height:44px;padding:0 14px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:calc(var(--u)*7);cursor:pointer}
+.chev{width:calc(var(--u)*9);height:calc(var(--u)*9);border-right:1.3px solid var(--gold);border-bottom:1.3px solid var(--gold);transform:rotate(45deg)}
+
+/* scene two's lines come up one after another as it arrives */
+#p2>*{opacity:0;filter:blur(calc(var(--u)*5));transform:translateY(calc(var(--u)*10));transition:opacity .9s ease,filter .9s ease,transform .9s ease}
+#p2>:nth-child(2){transition-delay:.18s}#p2>:nth-child(3){transition-delay:.3s}#p2>:nth-child(4){transition-delay:.45s}#p2>:nth-child(5){transition-delay:.6s}
+.seen #p2>*{opacity:1;filter:none;transform:none}
+.day{font-style:italic;font-weight:500;font-size:calc(var(--u)*20);color:var(--soft)}
+.date{font-family:'Pinyon Script',cursive;font-size:calc(var(--u)*40);line-height:1.12;color:var(--gold);white-space:nowrap}
+.time{font-weight:600;font-size:calc(var(--u)*21)}
+.cd{display:flex;justify-content:center;gap:calc(var(--u)*16)}
+.cd span{min-width:calc(var(--u)*50);font-style:italic;font-weight:500;font-size:calc(var(--u)*15);line-height:1.05;color:var(--soft)}
+.cd b{display:block;font-style:normal;font-weight:600;font-size:calc(var(--u)*24);line-height:1;color:var(--gold);font-variant-numeric:lining-nums tabular-nums}
+.short .cd{gap:calc(var(--u)*14)} .short .cd span{min-width:0;font-size:calc(var(--u)*16.5)} .short .cd b{display:inline;font-size:calc(var(--u)*18);margin-right:.25em} .short .cd span:last-child{display:none}
+.ven{font-weight:600;font-size:calc(var(--u)*21);line-height:1.18}
+.adr{font-weight:500;font-size:calc(var(--u)*17.5);line-height:1.3;color:var(--soft);text-decoration:underline;text-decoration-color:rgba(140,104,41,.5);text-underline-offset:3px;
+  min-height:44px;display:flex;align-items:center}
+.btn{appearance:none;cursor:pointer;border:1px solid #a98238;border-radius:99px;background:#8c6829;color:#fffaf0;font:600 calc(var(--u)*18)/1 'Cormorant Garamond',serif;
+  letter-spacing:.05em;min-height:46px;padding:0 calc(var(--u)*38)}
+.btn.alt{background:rgba(251,245,236,.92);color:#5d4720;border-color:rgba(169,130,56,.75)}
+.pair{display:flex;justify-content:center;gap:calc(var(--u)*10)} .pair .btn{padding:0 calc(var(--u)*24);white-space:nowrap} .pair .alt{padding:0 calc(var(--u)*17);letter-spacing:.02em}
+.btn:active{transform:scale(.98)} .btn[disabled]{opacity:.55}
+.by{line-height:1.2;font-style:italic;font-weight:500;font-size:calc(var(--u)*17.5);color:var(--soft)}
+:focus-visible{outline:2px solid #8c6829;outline-offset:3px}
+
+/* ---------- the evening: page two's picture stays put behind, its pavilion fades to an open terrace, and the stops scroll up over it ---------- */
+#scroll{--pt:calc(var(--u)*(78 + var(--air)*18 + var(--drop)))}
+#s2{position:sticky;top:0;scroll-snap-align:none}
+.anc{position:absolute;left:0;top:100%;width:1px;height:100%;scroll-snap-align:start;scroll-snap-stop:always;pointer-events:none} .anc.b{top:200%}
+#terrace{opacity:0}
+#arch{position:absolute;inset:0 0 auto;height:calc(var(--fade) + var(--u)*34);overflow:hidden;opacity:0;pointer-events:none;--fade:calc(var(--u)*(52 + var(--air)*18 + var(--drop)));-webkit-mask-image:linear-gradient(#000 var(--fade),transparent);mask-image:linear-gradient(#000 var(--fade),transparent)}   /* the same arch again, in front: the stops slip behind it on their way out */
+#arch .art{bottom:auto;top:calc(100dvh - var(--u)*var(--hp))}
+#eve{position:relative;z-index:1;min-height:100%;overflow:hidden;padding:var(--pt) 0 calc(var(--u)*14);text-align:center;color:var(--ink)}
+#eve .up{opacity:0;transform:translateY(calc(var(--u)*22));transition:opacity .75s ease,transform .75s cubic-bezier(.2,.7,.2,1)}
+#eve .up.on{opacity:1;transform:none}
+.tl{list-style:none;position:relative;width:calc(var(--u)*262);margin:calc(var(--u)*34) auto 0;text-align:left}
+.tl:before,.tl .grow{content:'';position:absolute;left:0;top:calc(var(--u)*13);width:1.5px;margin-left:-.75px}
+.tl:before{height:var(--len);background:rgba(169,130,56,.24)}
+.tl .grow{height:var(--len);background:linear-gradient(#c9a04a,#a98238);transform:scaleY(0);transform-origin:top}
+.tl .bead{position:absolute;left:0;top:calc(var(--u)*13);width:calc(var(--u)*22);height:calc(var(--u)*22);margin:calc(var(--u)*-11);border-radius:50%;background:radial-gradient(circle,#fff3c8 0 14%,rgba(222,178,84,.75) 26%,rgba(222,178,84,0) 70%)}
+.tl li{position:relative;padding-left:calc(var(--u)*30);height:calc(var(--u)*150)} .tl li:last-child{height:auto}
+.tl li i{position:absolute;left:0;top:calc(var(--u)*13);width:calc(var(--u)*11);height:calc(var(--u)*11);margin:calc(var(--u)*-5.5);border-radius:50%;background:#fbf1dc;border:1.5px solid #a98238;transition:background .5s ease,box-shadow .5s ease}
+.tl li.on i{background:#b98d3e;box-shadow:0 0 0 calc(var(--u)*4) rgba(201,160,74,.22)}
+.tl time{display:block;font-weight:600;font-size:calc(var(--u)*25);line-height:calc(var(--u)*26);color:var(--gold)}
+.tl b{display:block;margin-top:calc(var(--u)*5);font-weight:600;font-size:calc(var(--u)*18);line-height:1.25;letter-spacing:.11em;text-transform:uppercase}
+.tl em{display:block;margin-top:calc(var(--u)*2);font-weight:500;font-size:calc(var(--u)*19);line-height:1.25;color:var(--soft)}
+.dress{margin-top:calc(var(--u)*228)}
+.dress .ven{margin-top:calc(var(--u)*4);letter-spacing:.11em;text-transform:uppercase;font-size:calc(var(--u)*19)}
+.dress img{display:block;will-change:transform,opacity;width:calc(var(--u)*380);height:auto;aspect-ratio:1536/649;margin:calc(var(--u)*22) auto 0}
+.dress .again{margin-top:calc(var(--u)*20)} .again .by{margin-top:calc(var(--u)*8)}
+.next{position:absolute;left:50%;bottom:calc(var(--u)*8);transform:translateX(-50%);min-height:44px;padding:0 20px;display:flex;align-items:center;gap:10px;appearance:none;border:0;background:none;cursor:pointer;color:#5d4720;font:600 calc(var(--u)*17)/1 'Cormorant Garamond',serif}
+.next:before{content:'';position:absolute;inset:6px 0;border-radius:99px;background:rgba(251,245,236,.92);border:1px solid rgba(169,130,56,.6);z-index:-1} .next .chev{margin-top:-5px}
+
+/* ---------- RSVP card ---------- */
+#sheet,.pop{position:absolute;inset:0;z-index:20;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(74,56,28,.28);
+  opacity:0;visibility:hidden;transition:opacity .35s ease,visibility 0s linear .35s;overflow:auto;-webkit-overflow-scrolling:touch}
+#sheet.on,.pop.on{opacity:1;visibility:visible;transition:opacity .35s ease}
+.card{position:relative;margin:auto;width:100%;max-width:340px;background:#fbf5ec;border-radius:6px;padding:26px 24px 24px;text-align:center;user-select:text;-webkit-user-select:text;
+  box-shadow:0 18px 50px rgba(60,40,10,.28);outline:1px solid #c9a860;outline-offset:-8px}
+.card h2{font:400 38px/1.15 'Pinyon Script',cursive;color:var(--gold)}
+.card label{display:block;text-align:left;font-weight:600;font-size:16px;margin:12px 0 4px}
+.card input{width:100%;height:46px;border:1px solid #cdb78c;border-radius:4px;background:#fffdf8;color:var(--ink);font:500 18px 'Cormorant Garamond',serif;padding:0 12px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.card .btn{width:100%;margin-top:18px;font-size:19px}
+a.btn{display:flex;align-items:center;justify-content:center;text-decoration:none} .card a.btn+a.btn{margin-top:10px}
+.err{color:#9c2323;font-size:16px;margin-top:12px;font-weight:600}
+.x{position:absolute;right:10px;top:10px;width:44px;height:44px;border:0;background:none;color:#8c6829;font:400 28px/1 'Cormorant Garamond',serif;cursor:pointer}
+.note{font-size:16px;line-height:1.35;color:var(--soft);margin-top:10px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){.run *{animation-duration:1ms!important;animation-delay:0ms!important}#p2>*,#eve .up{transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <linearGradient id="gRim" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#d4a94e" stop-opacity=".5"/><stop offset=".5" stop-color="#dcb158" stop-opacity=".85"/><stop offset="1" stop-color="#e6bd62"/></linearGradient>
+</defs></svg>
+
+<main id="stage" class="intro">
+  <div id="scroll">
+  <section class="scene" id="s1"><div class="art">
+    <img class="fill" id="garden" alt="">
+    <canvas id="water" width="617" height="257"></canvas>
+    <div class="gates"><div class="gate l"><img src="/shaadi/gate2.webp" alt=""></div><div class="gate r"><img src="/shaadi/gate2.webp" alt=""></div></div>
+    <img class="pea" src="/shaadi/peacock2.webp" alt="">
+
+    <div class="sky" id="p1">
+      <p class="bism h" style="--d:0ms" dir="rtl" lang="ar">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p>
+      <div class="grp">
+        <p class="line inv h" style="--d:550ms">We cordially invite you and your family<br>to the wedding of</p>
+      </div>
+      <div class="grp">
+        <svg class="name" viewBox="0 0 260 50" role="img" aria-label="Sarah" data-n="Sarah" data-at="1300"></svg>
+        <p class="par h" style="--d:2350ms">daughter of Mr and Mrs Rauf Chaudhry</p>
+      </div>
+      <p class="line h" style="--d:2650ms">and</p>
+      <div class="grp">
+        <svg class="name" viewBox="0 0 260 50" role="img" aria-label="Sohab" data-n="Sohab" data-at="2900"></svg>
+        <p class="par h" style="--d:3950ms">son of Mr and Mrs Abdul Arain</p>
+      </div>
+      <button class="lnk h" id="more" style="--d:4500ms" type="button">Tap for more information<i class="chev"></i></button>
+    </div>
+  </div></section>
+
+  <i class="anc"></i><i class="anc b"></i><section class="scene" id="s2" inert><div class="art">
+    <img class="fill" id="garden2" alt="">
+    <img class="fill" id="terrace" alt="">
+    <div class="sky" id="p2">
+      <div class="grp">
+        <p class="day">Friday</p>
+        <p class="date">April 30th, 2027</p>
+        <p class="time">6:00 PM</p>
+      </div>
+      <div class="cd" id="cd" role="timer" aria-label="Countdown to the wedding"><span><b>0</b>days</span><span><b>0</b>hours</span><span><b>0</b>minutes</span><span><b>0</b>seconds</span></div>
+      <div class="grp">
+        <p class="ven">The Bellevue Conference<br>&amp; Event Center</p>
+        <a class="adr" href="https://maps.apple.com/?q=The+Bellevue+Conference+%26+Event+Center&amp;address=43350+John+Mosby+Hwy,+Chantilly,+VA+20152" target="_blank" rel="noopener">43350 John Mosby Hwy<br>Chantilly, VA 20152</a>
+      </div>
+      <div class="pair"><button class="btn" id="open" type="button">RSVP</button><button class="btn alt cal" type="button">Add to calendar</button></div>
+      <p class="by">Please RSVP by<br>Sunday, February 28th, 2027</p>
+    </div>
+
+    <button class="next" id="next" type="button">The evening<i class="chev"></i></button>
+  </div></section>
+  <section id="eve" inert>
+    <p class="date up">The Evening</p>
+    <ol class="tl"><span class="grow" id="grow"></span>
+      <li class="up"><i></i><time>6:00 PM</time><b>Baraat begins</b></li>
+      <li class="up"><i></i><time>6:30 PM</time><b>Mocktail hour</b></li>
+      <li class="up"><i></i><time>7:30 PM</time><b>Everyone finds<br>their seats</b></li>
+      <li class="up"><i></i><time>7:45 PM</time><b>Groom's entrance</b><em>with the baraat party</em></li>
+      <li class="up"><i></i><time>8:00 PM</time><b>Bride's entrance</b><em>and speeches</em></li>
+      <li class="up"><i></i><time>8:30 PM</time><b>Dinner</b><em>and pictures</em></li>
+      <li class="up"><i></i><time>9:30 PM</time><b>Rasms</b><em>and cake cutting</em></li>
+      <li class="up"><i></i><time>10:30 PM</time><b>Rukhsati</b></li>
+      <span class="bead" id="bead"></span></ol>
+    <div class="dress"><p class="date up">Dress Code</p><p class="ven up">Black Tie Formal</p>
+      <div class="again up"><button class="btn" id="open2" type="button">RSVP</button><p class="by">by Sunday, February 28th, 2027</p></div>
+      <img class="up" src="/shaadi/lineup5.webp" alt="Guests standing side by side in tuxedos, sherwanis, shalwar kameez, evening gowns, a lehenga, a saree and a gharara"></div>
+  </section>
+  </div>
+  <div id="arch"><div class="art"><img class="fill" id="arch2" alt=""></div></div>
+  <canvas id="petals"></canvas>
+
+  <div id="envl">
+    <div class="envf">
+      <div id="env"><img class="fill" id="envShadow" src="/shaadi/env-shadow.webp" alt=""><img class="fill" src="/shaadi/env-body.webp" alt=""></div>
+      <img class="fill" id="still" src="/shaadi/still.jpg" alt=""><img id="blank" src="/shaadi/seal-blank.webp" alt="">
+      <video class="fill" id="fold" muted playsinline preload="auto"></video>
+    </div>
+    <i id="pdim"></i>
+    <div class="pa" id="pa">
+      <canvas id="cvSheen"></canvas>
+      <i class="seal-face sf1"></i><i class="seal-face sf2"></i>
+      <div class="gild" id="gildSealGlow"><i class="sg sgg"></i></div>
+      <div class="gild" id="gildSeal"><i class="sg"></i></div>
+      <svg class="seal-fx" viewBox="-60 -60 120 120">
+        <g class="cm cmA"><circle class="tl" r="36" pathLength="360" transform="rotate(-90)"/><circle class="md" r="36" pathLength="360" transform="rotate(-90)"/><circle class="hd" r="36" pathLength="360" transform="rotate(-90)"/></g>
+        <g class="cm cmB"><circle class="tl" r="47" pathLength="360" transform="rotate(-90)"/><circle class="md" r="47" pathLength="360" transform="rotate(-90)"/><circle class="hd" r="47" pathLength="360" transform="rotate(-90)"/></g>
+        <g class="cm cmC"><circle class="tl" r="36" pathLength="360" transform="rotate(-90)"/><circle class="md" r="36" pathLength="360" transform="rotate(-90)"/><circle class="hd" r="36" pathLength="360" transform="rotate(-90)"/></g>
+        <circle class="ign-ring" r="36"/><circle class="rim-out" r="47" transform="rotate(-90)"/>
+      </svg>
+      <button class="tapseal" id="tap" type="button" aria-label="Open the invitation"></button>
+    </div>
+    <i id="veil"></i>
+    <div class="envf" id="logoF"><canvas id="logo" width="720" height="720"></canvas></div>
+    <p class="hint">Tap the seal to open</p>
+    <button id="skip" type="button" tabindex="-1" aria-hidden="true"></button>
+  </div>
+
+
+  <div id="sheet" role="dialog" aria-modal="true" aria-label="RSVP">
+    <div class="card">
+      <button class="x" id="close" type="button" aria-label="Close">&times;</button>
+      <form id="form" novalidate>
+        <h2>Kindly respond</h2>
+        <label for="rName">Name</label><input id="rName" name="name" type="text" autocomplete="name">
+        <div class="two">
+          <div><label for="rAdults">Adults</label><input id="rAdults" name="adults" type="number" min="1" max="20" inputmode="numeric"></div>
+          <div><label for="rKids">Children</label><input id="rKids" name="children" type="number" min="0" max="20" inputmode="numeric" value="0"></div>
+        </div>
+        <label for="rPhone">Phone number</label><input id="rPhone" name="phone" type="tel" inputmode="tel" autocomplete="tel">
+        <p class="err" id="err" role="alert" hidden></p>
+        <button class="btn" id="send" type="submit">Send RSVP</button>
+      </form>
+      <div id="done" hidden>
+        <h2>Thank you</h2>
+        <p class="note">Your RSVP has been received. We look forward to celebrating with you.</p>
+        <button class="btn alt cal" type="button">Add to calendar</button>
+        <p class="note" id="pv" hidden><b>Preview only: this RSVP was not saved.</b></p>
+      </div>
+    </div>
+  </div>
+  <div id="calS" class="pop" role="dialog" aria-modal="true" aria-label="Add to calendar">
+    <div class="card">
+      <button class="x" id="calX" type="button" aria-label="Close">&times;</button>
+      <h2>Save the date</h2>
+      <p class="note">Friday, April 30th, 2027 at 6:00 PM<br>The Bellevue, Chantilly, Virginia</p>
+      <a class="btn" id="calA" href="/shaadi/shaadi.ics">Apple or Outlook</a>
+      <a class="btn alt" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Sarah+%26+Sohab%27s+Wedding&amp;dates=20270430T220000Z%2F20270501T030000Z&amp;ctz=America%2FNew_York&amp;location=The+Bellevue+Conference+%26+Event+Center%2C+43350+John+Mosby+Hwy%2C+Chantilly%2C+VA+20152&amp;details=6%3A00+PM++Baraat+begins%0A6%3A30+PM++Mocktail+hour%0A7%3A30+PM++Everyone+finds+their+seats%0A7%3A45+PM++Groom%27s+entrance+with+the+baraat+party%0A8%3A00+PM++Bride%27s+entrance+and+speeches%0A8%3A30+PM++Dinner+and+pictures%0A9%3A30+PM++Rasms+and+cake+cutting%0A10%3A30+PM++Rukhsati%0A%0ADress+code%3A+Black+Tie+Formal%0APlease+RSVP+by+Sunday%2C+February+28th%2C+2027" target="_blank" rel="noopener">Google Calendar</a>
+      <p class="note" id="calP" hidden><b>Preview only: the Apple button works once this is on the real site.</b></p>
+    </div>
+  </div>
+</main>
+
+<script>
+/* PREVIEW = true: the RSVP form works but saves nothing. Set to false only on the live site. */
+var PREVIEW=false;
+/* RSVPs go to the Google Sheet "Shaadi RSVPs" through its Apps Script web app (source/rsvp.gs). */
+var RSVP_URL='https://script.google.com/macros/s/AKfycbwtZ92Y7wXGaNBs4DGpWNRG4zmKCnOeE5Cw4u355A0wmLyC4FDZcYm12XI75u7YmIUY/exec';
+var stage=document.getElementById('stage'), $=function(i){return document.getElementById(i);};
+
+/* ---------- timeline (ms from the tap) ---------- */
+var SEQ={c0:3250,cOut:2333,slide:1700,gatesAfter:900,gate:3000,wordsAfter:1250};
+SEQ.b0=SEQ.c0+SEQ.cOut; SEQ.g0=SEQ.b0+SEQ.gatesAfter; SEQ.h0=SEQ.g0+SEQ.wordsAfter;
+['c0','b0','slide','g0','gate','h0'].forEach(function(k){document.documentElement.style.setProperty('--'+k,SEQ[k]+'ms');});
+
+/* ---------- which garden, and how big ---------- */
+var HTS=[626,664,703,745,793,845], HP=HTS[0], U=1;
+(function(){ var v=stage.clientHeight/stage.clientWidth*390; HTS.forEach(function(h){ if(Math.abs(h-v)<Math.abs(HP-v)) HP=h; }); })();
+function layout(){ var w=stage.clientWidth,h=stage.clientHeight; U=Math.max(w/390,h/HP);
+  stage.style.setProperty('--u',U+'px'); stage.style.setProperty('--hp',HP); stage.style.setProperty('--air',Math.min(1,Math.max(-.5,(h/U-664)/80)).toFixed(3));   // --air: 0 on a short screen, 1 from 744 up; --drop lowers the words a little on the tallest screens
+  stage.style.setProperty('--drop',Math.max(0,(h/U-750)*.45).toFixed(1));
+  stage.classList.toggle('short',h/U<650);
+  var c=$('petals'),d=Math.min(2,devicePixelRatio||1); c.width=w*d; c.height=h*d; }
+layout();
+var gardenImg=$('garden'); gardenImg.src='/shaadi/garden3-'+HP+'.jpg'; $('garden2').src='/shaadi/pavilion3-'+HP+'.jpg'; $('terrace').src=$('arch2').src='/shaadi/terrace3-'+HP+'.jpg';
+var lastW=innerWidth; addEventListener('resize',function(){ if(innerWidth!==lastW||!stage.classList.contains('run')){ lastW=innerWidth; layout(); if(opened){measure();onScroll();} } });
+
+var ENV={ dir:'/shaadi/', still:'still.jpg', rev:'',
+          seal:{ x:.5, y:.4512,                        // seal centre, as fractions of the still's width and height (fitted to its gold double ring)
+                 r:.200,                               // outer radius of the scalloped rim, fraction of the width (it runs 0.19 to 0.21)
+                 ring:.72 },                           // the gold double ring, as a fraction of that radius: the comet's first track, and the edge of the face
+          // the envelope's four flap seams (x,y -> x,y, fractions of the still). They are relief too, but the sheen is for the
+          // florals: the seams are taken out of the mask, or the front would race along them and gild the envelope's edges.
+          seams:[[-.0211,0, .4812,.4507],[1.0164,0, .5164,.4485],[0,.8689, .5188,.4030],[.9988,.8732, .4883,.4160]] };
+var MASK={ blurDiv:10, lo:.24, hi:1.2, shadow:.45, despeckle:[.06,.2] };            // thresholds in units of the high-pass sigma
+/* the sheen (04, beat 2): sets out from the rim at `start` (the first relief, a few px out, gilds at about 1.35 s as in 04),
+   reaches the last relief by `last`; each element is lit for rise+hold+fade ms */
+var SHEEN={ start:1200, last:3150, rise:100, hold:30, fade:230,
+            gap:3.5,                                   // bare paper costs this many times more to cross than relief: the front follows the florals
+            sideLag:90,                                // the two side touch points start this many px of travel behind top and bottom (04: about a quarter second)
+            body:[240,213,160,.46], ridge:[255,245,216,.85] };   // pale champagne on a motif's face, near-white on its ridges (r,g,b,strength)
+
+function buildEnvelope(){
+  return new Promise(function(done){
+    var img=new Image();
+    img.onerror=function(){ console.error('missing '+ENV.still); done(); };
+    img.onload=function(){
+      var W=390, H=Math.round(390*stage.clientHeight/stage.clientWidth);
+      // 1) the still at 1x, placed exactly as CSS shows it (object-fit:cover). Every mask below comes from these pixels.
+      var a=document.createElement('canvas'); a.width=W; a.height=H;
+      var k=Math.max(W/img.width,H/img.height), dw=img.width*k, dh=img.height*k, EF=$('still').getBoundingClientRect(), SF=stage.getBoundingClientRect(), KK=390/SF.width; dw=EF.width*KK; dh=EF.height*KK; var ox=(EF.left-SF.left)*KK, oy=(EF.top-SF.top)*KK;
+      var ax=a.getContext('2d'); ax.imageSmoothingQuality='high'; ax.drawImage(img,ox,oy,dw,dh);
+      var cx=ox+ENV.seal.x*dw, cy=oy+ENV.seal.y*dh, sr=ENV.seal.r*dw;                    // seal centre and outer radius, stage px
+      function pct(v,of){return (v/of*100).toFixed(3)+'%';}
+      stage.style.setProperty('--sx',pct(cx,W)); stage.style.setProperty('--sy',pct(cy,H));
+      stage.style.setProperty('--seal-d',pct(sr*2,W)); stage.style.setProperty('--ri',ENV.seal.ring);
+      var px=ax.getImageData(0,0,W,H).data;
+      // 2) low-pass = shrink and stretch back; high-pass = luminance minus that
+      var s1=document.createElement('canvas'); s1.width=Math.round(W/MASK.blurDiv); s1.height=Math.round(H/MASK.blurDiv);
+      var sx=s1.getContext('2d'); sx.imageSmoothingQuality='high'; sx.drawImage(a,0,0,s1.width,s1.height);
+      var b=document.createElement('canvas'); b.width=W; b.height=H;
+      var bx=b.getContext('2d'); bx.imageSmoothingQuality='high'; bx.drawImage(s1,0,0,W,H);
+      var lp=bx.getImageData(0,0,W,H).data, n=W*H, hp=new Float32Array(n), sum=0, i;
+      for(i=0;i<n;i++){ var j=i*4;
+        hp[i]=(.2126*px[j]+.7152*px[j+1]+.0722*px[j+2])-(.2126*lp[j]+.7152*lp[j+1]+.0722*lp[j+2]); sum+=hp[i]*hp[i]; }
+      var sig=Math.sqrt(sum/n)||1;
+      // 3) the RELIEF MASK: how strongly a pixel is an emboss ridge (highlights full weight, shadow side partial). Nothing on the seal.
+      var out=ax.createImageData(W,H), al=new Float32Array(n), alS=new Float32Array(n);
+      var SM=(ENV.seams||[]).map(function(q4){ return [ox+q4[0]*dw, oy+q4[1]*dh, ox+q4[2]*dw, oy+q4[3]*dh]; });
+      for(i=0;i<n;i++){
+        var v=hp[i]/sig; v=v>0?v:-v*MASK.shadow;
+        var t=(v-MASK.lo)/(MASK.hi-MASK.lo); t=t<0?0:t>1?1:t;
+        var x=i%W, y=(i/W)|0, d=Math.hypot(x-cx,y-cy);
+        if(d<sr*1.1+6) t*=Math.max(0,(d-sr*1.1)/6);                                      // nothing on the seal or in its contact shadow
+        if(t>0){ for(var q3=0;q3<SM.length;q3++){ var S4=SM[q3], ux=S4[2]-S4[0], uy=S4[3]-S4[1], tt=((x-S4[0])*ux+(y-S4[1])*uy)/(ux*ux+uy*uy); tt=tt<0?0:tt>1?1:tt;
+          var ds=Math.hypot(x-S4[0]-ux*tt,y-S4[1]-uy*tt); if(ds<7) t*=ds<4?0:(ds-4)/3; } }            // nothing on the flap seams
+        al[i]=t;
+      }
+      //    the seal's monogram, sprigs and ornaments, picked out by COLOUR (they are gold, the wax is not): this is what goes white-hot
+      var fv=[], fi=[], fr=sr*ENV.seal.ring*.93; for(i=0;i<n;i++){ var fx=i%W-cx, fy=((i/W)|0)-cy; if(fx*fx+fy*fy<fr*fr){ fi.push(i); fv.push(px[i*4]-px[i*4+2]); } }
+      var fmed=fv.slice(0).sort(function(p,q2){return p-q2;})[fv.length>>1];
+      fi.forEach(function(ii,k4){ var tl=(fv[k4]-(fmed+12))/18; alS[ii]=tl<0?0:tl>1?1:tl; });
+      //    despeckle: paper grain makes isolated dots, emboss ridges make runs. Keep a pixel only where its 5x5 neighbourhood is also lit.
+      var raw=al.slice(0), x3,y3,m,u,vv;
+      for(y3=2;y3<H-2;y3++) for(x3=2;x3<W-2;x3++){
+        m=0; for(u=-2;u<=2;u++) for(vv=-2;vv<=2;vv++) m+=raw[(y3+u)*W+x3+vv]; m/=25;
+        var k2=(m-MASK.despeckle[0])/(MASK.despeckle[1]-MASK.despeckle[0]); k2=k2<0?0:k2>1?1:k2;
+        al[y3*W+x3]=raw[y3*W+x3]*k2*k2*(3-2*k2);
+      }
+      for(i=0;i<n;i++){ out.data[i*4]=out.data[i*4+1]=out.data[i*4+2]=255; out.data[i*4+3]=alS[i]*255; }
+      ax.putImageData(out,0,0);
+      var gs=document.getElementById('gildSeal'), url2='url('+a.toDataURL('image/png')+')';
+      gs.style.webkitMaskImage=url2; gs.style.maskImage=url2;
+      //    a soft copy of the same mask for the letters' glow: three box blurs over the seal's own patch only (no CSS filter needed)
+      var gA=alS.slice(0), gB=new Float32Array(n), bx0=Math.max(3,Math.floor(cx-sr)), bx1=Math.min(W-4,Math.ceil(cx+sr)), by0=Math.max(3,Math.floor(cy-sr)), by1=Math.min(H-4,Math.ceil(cy+sr)), ps, tmpA;
+      for(ps=0;ps<2;ps++){
+        for(y3=by0;y3<=by1;y3++) for(x3=bx0;x3<=bx1;x3++){ m=0; for(u=-2;u<=2;u++) for(vv=-2;vv<=2;vv++) m+=gA[(y3+u)*W+x3+vv]; gB[y3*W+x3]=m/25; }
+        tmpA=gA; gA=gB; gB=tmpA; }
+      for(i=0;i<n;i++){ var gv=gA[i]*.8; out.data[i*4+3]=(gv>1?1:gv)*255; }
+      ax.putImageData(out,0,0);
+      var gs2=document.getElementById('gildSealGlow'), url3='url('+a.toDataURL('image/png')+')';
+      gs2.style.webkitMaskImage=url3; gs2.style.maskImage=url3;
+
+      // 4) THE SHEEN (04, beat 2). One front leaves the seal and runs through the relief like a fuse:
+      //    a pixel gilds when the front reaches it, travelling ALONG the relief rather than as the crow flies, and fades behind it.
+      // 4a) where the relief is: the ridge mask spread over 5x5, so a motif's whole raised face counts, not only its edges
+      var mb=new Float32Array(n);
+      for(y3=2;y3<H-2;y3++) for(x3=2;x3<W-2;x3++){ m=0; for(u=-2;u<=2;u++) for(vv=-2;vv<=2;vv++) m+=al[(y3+u)*W+x3+vv]; mb[y3*W+x3]=m/25; }
+      // 4b) the gilded relief, drawn once: pale champagne over each raised face, near-white on its ridges, nothing on bare paper
+      var gc=document.createElement('canvas'); gc.width=W; gc.height=H;
+      var gctx=gc.getContext('2d'), gd=gctx.createImageData(W,H), GB=SHEEN.body, GR=SHEEN.ridge;
+      for(i=0;i<n;i++){
+        var qb=(mb[i]-.07)/.2; qb=qb<0?0:qb>1?1:qb;
+        var ab=GB[3]*qb*qb*(3-2*qb), ar=GR[3]*al[i], wb=ab*(1-ar), A=ar+wb;
+        if(A>0){ gd.data[i*4]=(GR[0]*ar+GB[0]*wb)/A; gd.data[i*4+1]=(GR[1]*ar+GB[1]*wb)/A; gd.data[i*4+2]=(GR[2]*ar+GB[2]*wb)/A; gd.data[i*4+3]=A*255; }
+      }
+      gctx.putImageData(gd,0,0);
+      // 4c) arrival map at half size: the cheapest path from the seal, where relief is cheap to cross and bare paper costs SHEEN.gap times more
+      var hw=Math.ceil(W/2), hh=Math.ceil(H/2), nh=hw*hh, cost=new Float32Array(nh), dist=new Float32Array(nh), dens=new Float32Array(nh), hx, hy;
+      for(hy=0;hy<hh;hy++) for(hx=0;hx<hw;hx++){
+        var X0=Math.min(W-1,hx*2), Y0=Math.min(H-1,hy*2), X1=Math.min(W-1,X0+1), Y1=Math.min(H-1,Y0+1);
+        var dq=(mb[Y0*W+X0]+mb[Y0*W+X1]+mb[Y1*W+X0]+mb[Y1*W+X1])/4, lq=(dq-.05)/.2; lq=lq<0?0:lq>1?1:lq;
+        dens[hy*hw+hx]=dq; cost[hy*hw+hx]=1+(SHEEN.gap-1)*(1-lq*lq*(3-2*lq)); dist[hy*hw+hx]=1e9;
+      }
+      var HCAP=nh*12, hk=new Float32Array(HCAP), hi=new Int32Array(HCAP), hn=0;                       // a plain binary heap
+      function hpush(k3,v3){ if(hn>=HCAP) return; var p=hn++, pa; while(p>0){ pa=(p-1)>>1; if(hk[pa]<=k3) break; hk[p]=hk[pa]; hi[p]=hi[pa]; p=pa; } hk[p]=k3; hi[p]=v3; }
+      function hpop(){ var top=hi[0], k3=hk[--hn], v3=hi[hn], p=0, ch; for(;;){ ch=p*2+1; if(ch>=hn) break; if(ch+1<hn&&hk[ch+1]<hk[ch]) ch++; if(hk[ch]>=k3) break; hk[p]=hk[ch]; hi[p]=hi[ch]; p=ch; } hk[p]=k3; hi[p]=v3; return top; }
+      // the four touch points: the nearest relief to the seal above, below, left and right of it. The front sets out from the rim
+      // and reaches each at the speed it will keep, so the sides, which sit further out, light a beat after top and bottom (as in 04)
+      var touch=[];
+      [[0,-1],[0,1],[-1,0],[1,0]].forEach(function(dir){ var bi=-1, bd=1e9;
+        for(hy=0;hy<hh;hy++) for(hx=0;hx<hw;hx++){ var i2=hy*hw+hx; if(dens[i2]<.14) continue;
+          var ddx=hx*2-cx, ddy=hy*2-cy, dd=Math.hypot(ddx,ddy); if(dd<sr+4||dd>=bd) continue;
+          if((ddx*dir[0]+ddy*dir[1])/dd<.8) continue;                                      // within about 37 degrees of this direction
+          bd=dd; bi=i2; }
+        if(bi>=0){ var d0=bd-sr+(dir[0]?SHEEN.sideLag:0); dist[bi]=d0; hpush(d0,bi); touch.push(Math.round(bd-sr)); } });
+      var NB=[1,0,1, -1,0,1, 0,1,1, 0,-1,1, 1,1,1.4142, 1,-1,1.4142, -1,1,1.4142, -1,-1,1.4142];
+      while(hn>0){
+        var dk=hk[0], ci=hpop(); if(dk>dist[ci]) continue;
+        var px2=ci%hw, py2=(ci/hw)|0, b8, nx, ny, ni, nd;
+        for(b8=0;b8<24;b8+=3){ nx=px2+NB[b8]; ny=py2+NB[b8+1]; if(nx<0||ny<0||nx>=hw||ny>=hh) continue;
+          ni=ny*hw+nx; nd=dk+NB[b8+2]*(cost[ci]+cost[ni]); if(nd<dist[ni]){ dist[ni]=nd; hpush(nd,ni); } }
+      }
+      //     distance -> time: constant speed along the relief; the farthest relief is reached at SHEEN.last
+      var far2=[]; for(i=0;i<nh;i+=3) if(dens[i]>.12&&dist[i]<1e8) far2.push(dist[i]);
+      far2.sort(function(p,q2){return p-q2;});
+      var dRef=far2[Math.floor(far2.length*.97)]||1, arr=new Float32Array(nh), span=SHEEN.last-SHEEN.start;
+      for(i=0;i<nh;i++){ var fr2=dist[i]/dRef; arr[i]=SHEEN.start+(fr2>1.08?1.08:fr2)*span; }
+      // 4d) per frame: a small alpha picture of where the front is, stretched over the stage and used to cut the gilded relief
+      var shc=document.getElementById('cvSheen'); shc.width=W; shc.height=H;
+      var sctx=shc.getContext('2d'), bc=document.createElement('canvas'); bc.width=hw; bc.height=hh;
+      var bctx2=bc.getContext('2d'), bimg=bctx2.createImageData(hw,hh), bd2=bimg.data;
+      var RISE=SHEEN.rise, HOLD=SHEEN.hold, FADE=SHEEN.fade, LIFE=RISE+HOLD+FADE, tEnd=SHEEN.start+1.08*span+LIFE, blank=true;
+      for(i=0;i<nh;i++){ bd2[i*4]=bd2[i*4+1]=bd2[i*4+2]=255; }
+      sctx.imageSmoothingEnabled=true; sctx.imageSmoothingQuality='high';
+      window.__sheen=function(t){
+        if(!(t>SHEEN.start&&t<tEnd)){ if(!blank){ sctx.clearRect(0,0,W,H); blank=true; } return; }
+        var j2, tau, v2;
+        for(j2=0;j2<nh;j2++){ v2=0; tau=t-arr[j2];
+          if(tau>0&&tau<LIFE){ v2=tau<RISE?tau/RISE:tau<RISE+HOLD?1:1-(tau-RISE-HOLD)/FADE; v2=v2*v2*(3-2*v2); }
+          bd2[j2*4+3]=v2*255; }
+        bctx2.putImageData(bimg,0,0);
+        sctx.globalCompositeOperation='copy'; sctx.drawImage(bc,0,0,W,H);
+        sctx.globalCompositeOperation='source-in'; sctx.drawImage(gc,0,0);
+        sctx.globalCompositeOperation='source-over'; blank=false;
+      };
+      window.__maskInfo={sealStagePx:[+cx.toFixed(1),+cy.toFixed(1),+sr.toFixed(1)], sigma:+sig.toFixed(2), reliefCoverage:+(al.reduce(function(p,v){return p+v;},0)/n*100).toFixed(1),
+        touchPointsPxFromRim:touch, pathRef:Math.round(dRef), frontSpeedPxPerS:Math.round(dRef/span*1000), lastReliefLitAt:Math.round(tEnd)};
+      done();
+    };
+    img.src=ENV.dir+ENV.still+(ENV.rev?'?r='+ENV.rev:'');
+  });
+}
+
+
+
+/* ---------- names, drawn letter by letter ---------- */
+function buildNames(){
+  var NS='http://www.w3.org/2000/svg',FS=56;
+  return document.fonts.load(FS+'px "Pinyon Script"','SarahSohab').catch(function(){}).then(function(){
+    document.querySelectorAll('.name').forEach(function(svg){ var t=svg.dataset.n,at=+svg.dataset.at,i,xs=[];
+      function mk(cls,ch,x){var e=document.createElementNS(NS,'text');if(cls)e.setAttribute('class',cls);e.setAttribute('x',x);e.setAttribute('y',41);e.setAttribute('font-size',FS);e.textContent=ch;svg.appendChild(e);return e;}
+      svg.innerHTML=''; var m=mk('',t,130); m.setAttribute('text-anchor','middle'); for(i=0;i<t.length;i++) xs.push(m.getStartPositionOfChar(i).x); svg.removeChild(m);
+      for(i=0;i<t.length;i++) ['nd','nf'].forEach(function(c){var e=mk(c,t[i],xs[i].toFixed(2));e.style.setProperty('--nd',(at+i*170)+'ms');e.style.setProperty('--L',FS*20);e.style.setProperty('--P',Math.round(FS*6.5));});
+    }); });
+}
+
+/* ---------- the flap fold, loaded whole so iPhones can play it from memory ---------- */
+var fold=$('fold'), foldOK=false;
+function loadBlob(u,type){return fetch(u).then(function(r){if(!r.ok)throw 0;return r.arrayBuffer();}).then(function(b){return URL.createObjectURL(new Blob([b],{type:type}));});}
+var foldReady=loadBlob('/shaadi/fold3-'+HP+'.mp4','video/mp4').then(function(u){return new Promise(function(ok){
+  fold.addEventListener('loadeddata',function(){foldOK=true;stage.classList.add('has-fold');ok();},{once:true}); fold.addEventListener('error',ok,{once:true}); fold.src=u; fold.load(); setTimeout(ok,6000);});}).catch(function(){});
+
+/* ---------- water: the picture's own reflection, moved row by row ---------- */
+var wctx=$('water').getContext('2d'), WX=170,WY=1345,WW=480,WH=200;      // region counted as if the picture were 934 wide; k below takes it to the real picture's size
+function drawWater(t){ if(!gardenImg.naturalWidth) return; var k=gardenImg.naturalWidth/934, oy=WY+(gardenImg.naturalHeight/k-1684),y,a,dx;
+  wctx.setTransform(617/480,0,0,257/200,0,0); wctx.clearRect(0,0,WW,WH); wctx.save(); wctx.beginPath(); wctx.moveTo(240,14);wctx.lineTo(350,14);wctx.lineTo(466,98);wctx.lineTo(462,186);wctx.lineTo(48,186);wctx.closePath();wctx.clip();
+  for(y=12;y<190;y+=2){ a=.5+y/190*2.6; dx=Math.sin(y*.34-t*.0021)*a*.6+Math.sin(y*.13+t*.0013)*a*.5; wctx.drawImage(gardenImg,WX*k,(oy+y)*k,WW*k,2.8*k,dx,y,WW,2.8); }
+  wctx.restore(); }
+
+/* ---------- petals ---------- */
+var petals=[], sprites=[];
+['#c0272d,#8f1419','#d8474b,#a81d23','#f0c9c0,#dca399'].forEach(function(p){ var c=document.createElement('canvas');c.width=c.height=48;var x=c.getContext('2d'),q=p.split(','),g=x.createLinearGradient(8,6,40,44);
+  g.addColorStop(0,q[0]);g.addColorStop(1,q[1]);x.fillStyle=g;x.beginPath();x.moveTo(24,45);x.bezierCurveTo(4,34,2,12,16,5);x.quadraticCurveTo(22,4,24,9);x.quadraticCurveTo(28,3,34,6);x.bezierCurveTo(47,14,43,35,24,45);x.fill();
+  x.strokeStyle='rgba(255,255,255,.22)';x.lineWidth=1.4;x.beginPath();x.moveTo(24,42);x.quadraticCurveTo(20,24,17,10);x.stroke();sprites.push(c); });
+function mkPetal(first){return{x:(Math.random()<.5?0:310)+Math.random()*80,y:first?-20-Math.random()*620:-20,s:5+Math.random()*6,v:14+Math.random()*15,w:Math.random()*6.3,f:.5+Math.random()*.7,r:Math.random()*6.3,k:Math.random()<.45?0:Math.random()<.5?1:2};}
+function drawPetals(dt,now){ var c=$('petals'),x=c.getContext('2d'),k=c.width/390,H=c.height/k; x.clearRect(0,0,c.width,c.height);
+  petals.forEach(function(p,i){ p.y+=p.v*dt; p.w+=p.f*dt; p.x+=Math.sin(p.w)*11*dt; if(p.y>H+15) petals[i]=p=mkPetal(false); if(p.x>400)p.x=-10;
+    x.save();x.globalAlpha=.92*Math.min(1,Math.max(0,(H-p.y)/60));x.translate(p.x*k,p.y*k);x.rotate(p.r+Math.sin(p.w*.8)*.9);x.scale(1,.45+.55*Math.abs(Math.cos(p.w*.9)));x.drawImage(sprites[p.k],-p.s*k,-p.s*k,p.s*2*k,p.s*2*k);x.restore(); }); }
+
+/* ---------- play ---------- */
+var T0=0, last=0, started=false, sheenDone=false, foldOn=false, frame=0, still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function tick(now){ var t=now-T0,dt=Math.min(.05,(now-last)/1000); last=now;
+  if(!sheenDone&&window.__sheen){ if(t<3900) window.__sheen(t); else sheenDone=true; }
+  if(foldOK&&!foldOn&&t>=SEQ.c0){ foldOn=true; fold.currentTime=0; fold.play().catch(function(){ stage.classList.remove('has-fold'); }); }
+  if(t>SEQ.b0-200){ if(!petals.length) for(var i=0;i<15;i++) petals.push(mkPetal(true)); if(t>SEQ.g0) drawPetals(dt,now); if(frame++%2===0&&sc.scrollTop<stage.clientHeight*.9) drawWater(now); }
+  if(t>SEQ.b0+SEQ.slide+300) $('envl').style.display='none';
+  if(!opened&&t>SEQ.h0+4300) unlock();
+  requestAnimationFrame(tick); }
+var primed=false;
+function prime(){ if(primed) return; primed=true;          // iPhones only allow the clip after a touch
+  if(foldOK){ var p=fold.play(); if(p&&p.then) p.then(function(){ if(!foldOn){ fold.pause(); fold.currentTime=0; } }).catch(function(){}); }
+}
+function play(){ if(started) return; prime(); if(!landed){ queued=true; return; } started=true;
+  stage.classList.add('run'); stage.classList.remove('landed'); T0=last=performance.now();
+  if(still){ $('envl').style.display='none'; unlock(); return; }
+  requestAnimationFrame(tick); }
+$('tap').addEventListener('click',play); $('skip').addEventListener('click',play);      // a tap during the logo lets it all run on without a second tap
+
+/* ---------- the opening. Pictures, not a video, so it also plays in Low Power Mode ---------- */
+var landed=false, queued=false, INTRO={wait:350,fps:24,hold:260,settle:1250};
+function land(){ if(landed) return; landed=true; stage.classList.remove('intro'); $('envl').querySelector('.envf').style.transform=''; $('logoF').remove(); $('veil').remove(); $('blank').remove(); $('skip').remove();
+  if(queued) setTimeout(play,200); else stage.classList.add('landed'); }
+function loadLogo(){ var L={f:[]};                       // in three parts: it starts on the first and the rest arrive while it plays
+  function part(k){ return fetch('/shaadi/logo-'+k+'.json').then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(j){ L.draw=j.draw; L.n=j.n;
+    j.f.forEach(function(s,q){var b=atob(s),a=new Uint8Array(b.length),i;for(i=0;i<b.length;i++)a[i]=b.charCodeAt(i);L.f[j.at+q]=new Blob([a],{type:'image/webp'});}); return L; }); }
+  return part(1).then(function(){ part(2).then(function(){return part(3);}).catch(function(){L.bad=true;}); return L; }); }
+function intro(L){ if(landed) return; var lastF=0;
+  var cv=$('logo'),cx=cv.getContext('2d'),n=L.n,wait=0,bm=[],asked=0,shown=-1,t0=0,env=$('envl').querySelector('.envf'),drawEnd=L.draw/INTRO.fps*1000,s0=drawEnd+INTRO.hold,end=s0+INTRO.settle;
+  function ask(to){ for(;asked<Math.min(n,to)&&L.f[asked];asked++) (function(i){ createImageBitmap(L.f[i]).then(function(b){ if(landed||i<shown) b.close(); else bm[i]=b; }).catch(land); })(asked); }
+  function show(i,q){ while(i>shown&&!bm[i]) i--; if(i<=shown) return; for(var k=0;k<i;k++) if(bm[k]){bm[k].close();bm[k]=null;} shown=i;
+    cx.clearRect(0,0,px,px); if(i>=L.draw&&q<1){ cx.shadowColor='rgba(96,66,20,'+(.34*(1-q)).toFixed(3)+')'; cx.shadowBlur=px*(.036*(1-q)+.005); cx.shadowOffsetY=px*.042*(1-q); } else cx.shadowColor='transparent';
+    cx.drawImage(bm[i],0,0,px,px); }
+  // where it starts: the wreath fills 88% of the screen's width, centred on the seal
+  var W=cv.offsetWidth, F=$('logoF').getBoundingClientRect(), S=stage.getBoundingClientRect(), fx=.509*W, fy=.488*W, big=stage.clientWidth*.88/(.815*W),
+      tx=S.left+S.width/2-F.left-cv.offsetLeft, ty=parseFloat(stage.style.getPropertyValue('--sy'))/100*S.height+S.top-F.top-cv.offsetTop;
+  function place(p){ var s=Math.exp(Math.log(big)*(1-p)), x=tx+(fx-tx)*p-fx*s, y=ty+(fy-ty)*p-fy*s; cv.style.transform='translate('+x.toFixed(2)+'px,'+y.toFixed(2)+'px) scale('+(s/big).toFixed(5)+')'; }      // laid out at its largest size and only ever scaled down: iPhones blur a layer that is scaled up
+  var px=Math.min(1280,Math.round(W*big*Math.min(3,devicePixelRatio||1))); cv.width=cv.height=px; cv.style.width=(W*big)+'px'; cx.imageSmoothingQuality='high';      // one canvas pixel per screen pixel
+  env.style.transformOrigin='50% '+(ENV.seal.y*100)+'%';
+  function zoom(p){ env.style.transform='translateX(-50%) scale('+(1.09-.09*p).toFixed(4)+')'; }
+  place(0); zoom(0); ask(9);
+  requestAnimationFrame(function step(now){ if(landed) return; if(!t0){ if(!bm[0]) return requestAnimationFrame(step); t0=now+INTRO.wait; lastF=now; }
+    var t=now-t0, i, p, q; if(t<0){ lastF=now; return requestAnimationFrame(step); }
+    i=t<s0?Math.min(L.draw-1,Math.floor(t/1000*INTRO.fps)):Math.min(n-1,shown+3); ask(i+9);
+    if(!bm[i]&&i>shown){ if(!wait) wait=now; if(L.bad||now-wait>6000) return land(); t0+=now-lastF; lastF=now; return requestAnimationFrame(step); } wait=0; lastF=now;      // a slow connection: hold this frame until the next has arrived
+    if(t<s0){ i=Math.min(L.draw-1,Math.floor(t/1000*INTRO.fps)); ask(i+9); show(i,0); }
+    else { q=Math.min(1,(t-s0)/INTRO.settle); p=q<.5?4*q*q*q:1-Math.pow(-2*q+2,3)/2; ask(shown+9);
+      show(Math.min(n-1,L.draw+Math.floor(p*(n-L.draw))),p); place(p); zoom(p); $('veil').style.opacity=1-Math.min(1,p*1.5);
+      if(q>=1&&(shown===n-1||t>end+1500)) return land(); }
+    requestAnimationFrame(step); });
+}
+
+/* ---------- countdown to 6:00 PM in Virginia ---------- */
+(function(){ var end=Date.UTC(2027,3,30,22,0), b=$('cd').querySelectorAll('b');
+  function go(){ var s=Math.floor((end-Date.now())/1000); if(s<=0){ $('cd').hidden=true; return; }
+    [s/86400,s/3600%24,s/60%60,s%60].forEach(function(v,i){ v=String(Math.floor(v)); if(b[i].textContent!==v){ b[i].textContent=v; b[i].nextSibling.textContent=['day','hour','minute','second'][i]+(v==='1'?'':'s'); } }); setTimeout(go,1000-Date.now()%1000+5); }
+  go(); })();
+
+/* ---------- scrolling: swipe any time once the words are in, or tap and it glides down ---------- */
+var sc=$('scroll'), opened=false;
+function unlock(){ opened=true; var im=document.querySelector('.dress img'); if(im.decode) im.decode().catch(function(){}); stage.classList.add('open'); $('s2').inert=false;
+  sc.addEventListener('scroll',onScroll,{passive:true}); measure(); onScroll(); document.fonts.ready.then(function(){measure();onScroll();}); }
+var page=1;
+var ups=[].slice.call(document.querySelectorAll('#eve .up')), tl=document.querySelector('.tl'), stops=[].slice.call(tl.querySelectorAll('li')), UY=[], LY=0, LEN=1;
+function measure(){ var pos=function(e){ var y=0; for(;e&&e!==sc;e=e.offsetParent) y+=e.offsetTop; return y; };      // where everything sits in the scroll, once per size
+  LEN=stops[stops.length-1].offsetTop; tl.style.setProperty('--len',LEN+'px'); LY=pos(tl)+13*U; UY=ups.map(function(e){ return e.tagName==='LI'?pos(e)+13*U:pos(e)+Math.min(e.offsetHeight*.35,60*U); }); }
+function onScroll(){ var h=stage.clientHeight,y=sc.scrollTop,g=Math.min(1,Math.max(0,y/h-1)),n=y<h*.5?1:g<.5?2:3;       // g: 0 on page two, 1 once the evening fills the screen
+  $('p2').style.opacity=Math.max(0,1-g*3); $('next').style.opacity=Math.max(0,1-g*4); $('arch').style.opacity=g>=.6?1:0; $('terrace').style.opacity=Math.min(1,g*1.7);
+  var tip=y+h*.74, p=Math.min(1,Math.max(0,(tip-LY)/LEN));                             // the gold line is drawn by the finger, and each stop comes up as the line reaches it
+  $('grow').style.transform='scaleY('+p.toFixed(4)+')'; $('bead').style.transform='translateY('+(p*LEN).toFixed(1)+'px)'; $('bead').style.opacity=p>0&&p<1?1:0;
+  stage.classList.toggle('free',y>=h*2-.6);
+  ups.forEach(function(e,i){ var at=e.tagName==='LI'?tip+1:y+h*.9, on=UY[i]<=(e._on?at+h*.3:at); if(on!==e._on){ e._on=on; e.classList.toggle('on',on); } });
+  if(n===page) return; page=n; $('p2').inert=$('next').inert=n===3; $('eve').inert=n!==3; $('p2').style.pointerEvents=$('next').style.pointerEvents=n===3?'none':'';
+  if(n>=2) stage.classList.add('seen'); }
+function glide(to,ms){ var a=sc.scrollTop,t0=performance.now(),stop=false; if(still){sc.scrollTop=to;return;}
+  function halt(){stop=true;} sc.addEventListener('touchstart',halt,{once:true,passive:true}); sc.addEventListener('wheel',halt,{once:true,passive:true});
+  stage.classList.add('gliding');
+  requestAnimationFrame(function step(n){ var p=Math.min(1,Math.max(0,(n-t0)/ms)),e=p<.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2; if(!stop) sc.scrollTop=a+(to-a)*e;
+    if(p<1&&!stop) requestAnimationFrame(step); else { sc.removeEventListener('touchstart',halt); sc.removeEventListener('wheel',halt); stage.classList.remove('gliding'); } }); }
+$('more').addEventListener('click',function(){ if(!opened) unlock(); glide(stage.clientHeight,1500); });
+$('next').addEventListener('click',function(){ glide(stage.clientHeight*2,1700); });
+
+/* ---------- RSVP ---------- */
+$('open').onclick=$('open2').onclick=function(){$('sheet').classList.add('on');};
+$('close').addEventListener('click',function(){$('sheet').classList.remove('on');});
+$('sheet').addEventListener('click',function(e){if(e.target===this)this.classList.remove('on');});
+addEventListener('keydown',function(e){if(e.key==='Escape')$('sheet').classList.remove('on');});
+[].forEach.call(document.querySelectorAll('.cal'),function(b){b.onclick=function(){$('sheet').classList.remove('on');$('calS').classList.add('on');};});
+$('calX').onclick=function(){$('calS').classList.remove('on');}; $('calS').addEventListener('click',function(e){if(e.target===this)this.classList.remove('on');});
+addEventListener('keydown',function(e){if(e.key==='Escape')$('calS').classList.remove('on');}); $('calP').hidden=!PREVIEW; if(PREVIEW) $('calA').onclick=function(e){e.preventDefault();};
+function fail(m){$('err').textContent=m;$('err').hidden=false;}
+$('form').addEventListener('submit',function(e){ e.preventDefault(); $('err').hidden=true;
+  var name=$('rName').value.trim(),adults=Number($('rAdults').value),kids=Number($('rKids').value.trim()||0),phone=$('rPhone').value.trim();
+  if(!name||!phone||!Number.isInteger(adults)||adults<1||adults>20||!Number.isInteger(kids)||kids<0||kids>20) return fail('Please fill in every field (adults 1 to 20, children 0 to 20).');
+  function ok(){$('form').reset();$('form').hidden=true;$('done').hidden=false;$('pv').hidden=!PREVIEW;}
+  if(PREVIEW) return ok();
+  $('send').disabled=true; $('send').textContent='Sending...';
+  fetch(RSVP_URL,{method:'POST',body:JSON.stringify({name:name,adults:adults,children:kids,phone:phone})})      // plain text body: Google's script accepts it from any site
+  .then(function(r){return r.json();}).then(function(r){if(!r.ok)throw 0;ok();})
+  .catch(function(){$('send').disabled=false;$('send').textContent='Send RSVP';fail('Something went wrong. Please try again.');});
+});
+
+var logoReady=still||!window.createImageBitmap?Promise.resolve(null):loadLogo().catch(function(){return null;});
+var buildEnvelopeDone=buildEnvelope();
+window.__ready=Promise.all([buildEnvelopeDone,buildNames(),foldReady]);
+Promise.all([buildEnvelopeDone,Promise.race([logoReady,new Promise(function(r){setTimeout(function(){r(null);},8000);})])]).then(function(a){ if(a[1]) intro(a[1]); else land(); });
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input').forEach(e=>was[e.id]=v(e)));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i);if(e&&was[i]===a&&v(e)!==b)e.value=b})})</script>
+</body>
+</html>
