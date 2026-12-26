@@ -219,6 +219,17 @@ html,body{height:100%;overflow:hidden;background:#efe4d7;-webkit-tap-highlight-c
 .tl time{display:block;font-weight:600;font-size:calc(var(--u)*25);line-height:calc(var(--u)*26);color:var(--gold)}
 .tl b{display:block;margin-top:calc(var(--u)*5);font-weight:600;font-size:calc(var(--u)*18);line-height:1.25;letter-spacing:.11em;text-transform:uppercase}
 .tl em{display:block;margin-top:calc(var(--u)*2);font-weight:500;font-size:calc(var(--u)*19);line-height:1.25;color:var(--soft)}
+.faq{width:calc(var(--u)*312);margin:calc(var(--u)*120) auto 0}
+.faq .date{font-size:calc(var(--u)*37);line-height:1.05;margin-bottom:calc(var(--u)*16)}
+.qa{border-bottom:1px solid rgba(169,130,56,.45)} .qa h3{font:inherit}
+.qa button{appearance:none;border:0;background:none;width:100%;min-height:calc(var(--u)*54);padding:calc(var(--u)*9) calc(var(--u)*2);display:flex;align-items:center;justify-content:space-between;gap:calc(var(--u)*14);text-align:left;color:var(--ink);font:600 calc(var(--u)*19.5)/1.2 'Cormorant Garamond',serif;cursor:pointer}
+.qa button i{flex:none;position:relative;width:calc(var(--u)*14);height:calc(var(--u)*14)}
+.qa button i:before,.qa button i:after{content:'';position:absolute;left:0;right:0;top:50%;height:1.6px;margin-top:-.8px;background:#a98238;transition:transform .35s ease} .qa button i:after{transform:rotate(90deg)}
+.qa.open button i:after{transform:rotate(0)}
+.an{display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .4s ease,visibility 0s linear .4s} .an>div{overflow:hidden;min-height:0}
+.qa.open .an{grid-template-rows:1fr;visibility:visible;transition:grid-template-rows .4s ease}
+.an p{text-align:left;padding:0 calc(var(--u)*4) calc(var(--u)*11) calc(var(--u)*2);font-weight:500;font-size:calc(var(--u)*17.5);line-height:1.35;color:var(--ink)} .an b{font-weight:700}
+.reg{display:inline-block;padding:calc(var(--u)*7) calc(var(--u)*14);border:1px dashed #a98238;border-radius:99px;font-style:italic;color:var(--soft)}
 .dress{margin-top:calc(var(--u)*228)}
 .dress .ven{margin-top:calc(var(--u)*4);letter-spacing:.11em;text-transform:uppercase;font-size:calc(var(--u)*19)}
 .dress img{display:block;will-change:transform,opacity;width:calc(var(--u)*380);height:auto;aspect-ratio:1536/649;margin:calc(var(--u)*22) auto 0}
@@ -235,14 +246,13 @@ html,body{height:100%;overflow:hidden;background:#efe4d7;-webkit-tap-highlight-c
 .card h2{font:400 38px/1.15 'Pinyon Script',cursive;color:var(--gold)}
 .card label{display:block;text-align:left;font-weight:600;font-size:16px;margin:12px 0 4px}
 .card input{width:100%;height:46px;border:1px solid #cdb78c;border-radius:4px;background:#fffdf8;color:var(--ink);font:500 18px 'Cormorant Garamond',serif;padding:0 12px}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .card .btn{width:100%;margin-top:18px;font-size:19px}
 a.btn{display:flex;align-items:center;justify-content:center;text-decoration:none} .card a.btn+a.btn{margin-top:10px}
 .err{color:#9c2323;font-size:16px;margin-top:12px;font-weight:600}
 .x{position:absolute;right:10px;top:10px;width:44px;height:44px;border:0;background:none;color:#8c6829;font:400 28px/1 'Cormorant Garamond',serif;cursor:pointer}
 .note{font-size:16px;line-height:1.35;color:var(--soft);margin-top:10px}
 [hidden]{display:none!important}
-@media (prefers-reduced-motion:reduce){.run *{animation-duration:1ms!important;animation-delay:0ms!important}#p2>*,#eve .up{transition:none!important}}
+@media (prefers-reduced-motion:reduce){.run *{animation-duration:1ms!important;animation-delay:0ms!important}#p2>*,#eve .up,.an,.qa i:after{transition:none!important}}
 </style>
 </head>
 <body>
@@ -261,7 +271,7 @@ a.btn{display:flex;align-items:center;justify-content:center;text-decoration:non
     <div class="sky" id="p1">
       <p class="bism h" style="--d:0ms" dir="rtl" lang="ar">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p>
       <div class="grp">
-        <p class="line inv h" style="--d:550ms">We cordially invite you and your family<br>to the wedding of</p>
+        <p class="line inv h" style="--d:550ms">We cordially invite you<br>to the wedding of</p>
       </div>
       <div class="grp">
         <svg class="name" viewBox="0 0 260 50" role="img" aria-label="Sarah" data-n="Sarah" data-at="1300"></svg>
@@ -308,6 +318,15 @@ a.btn{display:flex;align-items:center;justify-content:center;text-decoration:non
       <li class="up"><i></i><time>9:30 PM</time><b>Rasms</b><em>and cake cutting</em></li>
       <li class="up"><i></i><time>10:30 PM</time><b>Rukhsati</b></li>
       <span class="bead" id="bead"></span></ol>
+    <div class="faq"><p class="date up">Frequently Asked<br>Questions</p>
+      <div class="qa up"><h3><button type="button" id="q1" aria-expanded="false" aria-controls="a1"><span>What time should I arrive?</span><i></i></button></h3><div class="an" id="a1" role="region" aria-labelledby="q1"><div><p>We kindly ask that all guests arrive at the time indicated on the invitation. As you can see from our itinerary, we have a carefully planned evening with entertainment, performances, and special moments scheduled every 30–60 minutes.</p><p>While we all love a little “Pakistani Standard Time,” arriving late will unfortunately mean missing significant portions of the celebration. We would love for you to experience everything we have planned from beginning to end!</p></div></div></div>
+      <div class="qa up"><h3><button type="button" id="q2" aria-expanded="false" aria-controls="a2"><span>When should I RSVP by?</span><i></i></button></h3><div class="an" id="a2" role="region" aria-labelledby="q2"><div><p>Please RSVP no later than <b>Sunday, February 28th, 2027</b>. Our wedding coordinators and venue require a finalized guest list in advance to accommodate seating and catering arrangements.</p></div></div></div>
+      <div class="qa up"><h3><button type="button" id="q3" aria-expanded="false" aria-controls="a3"><span>Where can I park upon arrival?</span><i></i></button></h3><div class="an" id="a3" role="region" aria-labelledby="q3"><div><p>Parking is available at the front of the venue, with additional parking located behind the building if needed.</p></div></div></div>
+      <div class="qa up"><h3><button type="button" id="q4" aria-expanded="false" aria-controls="a4"><span>Are children welcome?</span><i></i></button></h3><div class="an" id="a4" role="region" aria-labelledby="q4"><div><p>As much as we adore your little ones, due to venue capacity, we have chosen to make our wedding an adults-only celebration, with the exception of children in our close family. We encourage couples to use this opportunity to have a date night!</p></div></div></div>
+      <div class="qa up"><h3><button type="button" id="q5" aria-expanded="false" aria-controls="a5"><span>May I bring a guest or plus-one?</span><i></i></button></h3><div class="an" id="a5" role="region" aria-labelledby="q5"><div><p>We are so excited to celebrate this special day surrounded by our closest family and friends. As we are keeping our celebration intimate, we kindly ask that attendance be limited to those formally invited. We appreciate your understanding!</p></div></div></div>
+      <div class="qa up"><h3><button type="button" id="q6" aria-expanded="false" aria-controls="a6"><span>What should I do if I can no longer attend?</span><i></i></button></h3><div class="an" id="a6" role="region" aria-labelledby="q6"><div><p>We understand that unforeseen circumstances may arise. If you have confirmed your attendance but are no longer able to join us, please let us know as soon as possible so that we can make the necessary arrangements.</p></div></div></div>
+      <div class="qa up"><h3><button type="button" id="q7" aria-expanded="false" aria-controls="a7"><span>Will there be a gift table?</span><i></i></button></h3><div class="an" id="a7" role="region" aria-labelledby="q7"><div><p>Your presence, love, and duas are the greatest gifts we could ask for! As this is a destination wedding for nearly 95% of our guests, including the bride, groom, and their families, we kindly request no boxed gifts at the venue due to travel and transportation logistics.</p><p>Your thoughtfulness and generosity are truly appreciated!</p></div></div></div>
+    </div>
     <div class="dress"><p class="date up">Dress Code</p><p class="ven up">Black Tie Formal</p>
       <div class="again up"><button class="btn" id="open2" type="button">RSVP</button><p class="by">by Sunday, February 28th, 2027</p></div>
       <img class="up" src="/shaadi/lineup5.webp" alt="Guests standing side by side in tuxedos, sherwanis, shalwar kameez, evening gowns, a lehenga, a saree and a gharara"></div>
@@ -349,10 +368,7 @@ a.btn{display:flex;align-items:center;justify-content:center;text-decoration:non
       <form id="form" novalidate>
         <h2>Kindly respond</h2>
         <label for="rName">Name</label><input id="rName" name="name" type="text" autocomplete="name">
-        <div class="two">
-          <div><label for="rAdults">Adults</label><input id="rAdults" name="adults" type="number" min="1" max="20" inputmode="numeric"></div>
-          <div><label for="rKids">Children</label><input id="rKids" name="children" type="number" min="0" max="20" inputmode="numeric" value="0"></div>
-        </div>
+        <label for="rAdults">Adults</label><input id="rAdults" name="adults" type="number" min="1" max="20" inputmode="numeric">
         <label for="rPhone">Phone number</label><input id="rPhone" name="phone" type="tel" inputmode="tel" autocomplete="tel">
         <p class="err" id="err" role="alert" hidden></p>
         <button class="btn" id="send" type="submit">Send RSVP</button>
@@ -666,6 +682,10 @@ function glide(to,ms){ var a=sc.scrollTop,t0=performance.now(),stop=false; if(st
 $('more').addEventListener('click',function(){ if(!opened) unlock(); glide(stage.clientHeight,1500); });
 $('next').addEventListener('click',function(){ glide(stage.clientHeight*2,1700); });
 
+/* ---------- questions: tap one to open it, tap again to close ---------- */
+[].forEach.call(document.querySelectorAll('.qa button'),function(b){ b.onclick=function(){ var o=b.closest('.qa').classList.toggle('open'); b.setAttribute('aria-expanded',o); }; });
+if(window.ResizeObserver) new ResizeObserver(function(){ if(opened){ measure(); onScroll(); } }).observe(document.querySelector('.faq'));
+
 /* ---------- RSVP ---------- */
 $('open').onclick=$('open2').onclick=function(){$('sheet').classList.add('on');};
 $('close').addEventListener('click',function(){$('sheet').classList.remove('on');});
@@ -676,12 +696,12 @@ $('calX').onclick=function(){$('calS').classList.remove('on');}; $('calS').addEv
 addEventListener('keydown',function(e){if(e.key==='Escape')$('calS').classList.remove('on');}); $('calP').hidden=!PREVIEW; if(PREVIEW) $('calA').onclick=function(e){e.preventDefault();};
 function fail(m){$('err').textContent=m;$('err').hidden=false;}
 $('form').addEventListener('submit',function(e){ e.preventDefault(); $('err').hidden=true;
-  var name=$('rName').value.trim(),adults=Number($('rAdults').value),kids=Number($('rKids').value.trim()||0),phone=$('rPhone').value.trim();
-  if(!name||!phone||!Number.isInteger(adults)||adults<1||adults>20||!Number.isInteger(kids)||kids<0||kids>20) return fail('Please fill in every field (adults 1 to 20, children 0 to 20).');
+  var name=$('rName').value.trim(),adults=Number($('rAdults').value),phone=$('rPhone').value.trim();
+  if(!name||!phone||!Number.isInteger(adults)||adults<1||adults>20) return fail('Please fill in every field (adults 1 to 20).');
   function ok(){$('form').reset();$('form').hidden=true;$('done').hidden=false;$('pv').hidden=!PREVIEW;}
   if(PREVIEW) return ok();
   $('send').disabled=true; $('send').textContent='Sending...';
-  fetch(RSVP_URL,{method:'POST',body:JSON.stringify({name:name,adults:adults,children:kids,phone:phone})})      // plain text body: Google's script accepts it from any site
+  fetch(RSVP_URL,{method:'POST',body:JSON.stringify({name:name,adults:adults,children:0,phone:phone})})      // plain text body: Google's script accepts it from any site
   .then(function(r){return r.json();}).then(function(r){if(!r.ok)throw 0;ok();})
   .catch(function(){$('send').disabled=false;$('send').textContent='Send RSVP';fail('Something went wrong. Please try again.');});
 });
